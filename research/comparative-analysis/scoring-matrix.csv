@@ -1,0 +1,11 @@
+Skill ID,Dimension,Score,Evidence / Notes
+gt-office-hours,Requirement Analysis,4,GStack office-hours forces assumptions into the open.
+gt-ship,Implementation Quality,4,GStack ship enforces complete coverage ("Boil the ocean").
+pt-poteto-mode,Context Engineering,4,PStack explicitly guards context and uses modular principles.
+mp-tdd,Testing & Verification,5,Matt Pocock /tdd provides rigorous red-green vertical slicing.
+mp-implement,Workflow Orchestration,4,Matt Pocock implement drives ticket execution cleanly.
+kh-llm-wiki,Knowledge Management,5,Karpathy LLM Wiki introduces persistent compounding knowledge.
+cc-standard,Context Engineering,2,Standard coding agents rely on append-only context.
+cc-standard,Testing & Verification,2,Standard agents claim completion without rigorous artifact verification.
+candice-target,Context Engineering,5,Candice proposes AST-guided memory and persistent wiki.
+candice-target,Testing & Verification,5,Candice proposes programmatic evidence-driven completion gates.

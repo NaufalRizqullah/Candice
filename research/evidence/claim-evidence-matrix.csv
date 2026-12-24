@@ -1,0 +1,7 @@
+Claim ID,Claim Statement,Source Reference,Verification Status
+C001,GStack enforces complete coverage via Boil the Ocean philosophy.,gstack/ETHOS.md,Verified
+C002,PStack uses 24 core principles and poteto-mode.,cursor/plugins/pstack,Verified
+C003,Matt Pocock uses red-green-refactor TDD without internal refactoring step in skill.,mattpocock/skills,Verified
+C004,Karpathy proposes LLM Wiki for persistent compounding knowledge.,karpathy/gist,Verified
+C005,Candice introduces Programmatic Evidence Gates (PEG) for completion.,Candice Innovation,Proposed
+C006,Candice introduces Persistent Compounding Wiki (PPCK).,Candice Innovation,Proposed
