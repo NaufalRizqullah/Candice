@@ -1,16 +1,17 @@
-# Perbandingan Fitur Framework
+# Perbandingan statis
 
-| Dimensi Rekayasa | Standard Claude Code / Codex | GStack (Garry Tan) | PStack (Lauren Tan) | Matt Pocock's Skills | Candice Proposal (CStack) |
+Nama di tabel menunjuk artefak terpilih di [inventaris](../skill-research/complete-skill-inventory.md) dan [matriks bukti](../evidence/claim-evidence-matrix.csv). Tanda “—” berarti belum dipilih untuk perbandingan ini. Setiap sebutan Candice adalah usulan.
+
+| Dimensi | GStack | PStack | Matt Pocock | LLM Wiki | Candice yang perlu diuji |
 |---|---|---|---|---|---|
-| **Context Engineering** | Basic (auto-compact) | Basic | Advanced (Guard context) | Basic | **Advanced (Adaptive AST Memory + LLM Wiki)** |
-| **Knowledge Management** | CLAUDE.md / AGENTS.md | Docs / ETHOS | Principles Index | Skills configuration | **Persistent Compounding Wiki + Rules** |
-| **Requirement Analysis** | Minimal | `/office-hours` (Advanced) | Minimal (Code as spec) | `to-spec` (Advanced) | **Adaptive Spec & Assumption Challenge** |
-| **Product Planning** | Plan mode | Linear sprint steps | Playbook matching | Ticket decomposition | **DAG-based Verifiable Task Decomposition** |
-| **Implementation Quality** | Variable | High (Boil the ocean) | High (Anti-slop) | High (TDD-driven) | **Discipline-Enforced Execution** |
-| **Testing & Verification** | Manual / basic test run | Ship test verification | "Prove it works" | `/tdd` (Red-green) | **Evidence-Driven Completion Gates** |
-| **Debugging Strategy** | Ad-hoc grep/read | Review comments | Root-cause tracing | `/diagnosing-bugs` | **Systematic Root-Cause & Blast Radius Analysis** |
-| **Workflow Orchestration** | Standard chat | Sprint lifecycle | Poteto mode playbooks | Composable skills | **Adaptive Engineering Engine** |
-| **Cross-Platform Portability** | Native to platform | Claude Code / Cursor | Cursor / Claude Code | Multi-platform | **Platform-Independent Core + Adapters** |
+| Konteks | Checkpoint pada versi rujukan | Session pickup | Handoff | Indeks | Ringkasan per kriteria aktif |
+| Pengetahuan | Artefak rencana | Pelajaran di struktur | Rujukan dokumen | Sintesis | Keputusan dengan kondisi pembatalan |
+| Kebutuhan | Office Hours | Analisis struktur | To-spec | Sumber mentah | Contoh pembeda |
+| Perencanaan | Audit rencana | Routing playbook | Tiket dan spesifikasi | — | Syarat berubah dan tetap |
+| Implementasi | Alur pengiriman | Perubahan kecil | Irisan vertikal | — | Alur host dan cek relevan |
+| Tes dan verifikasi | Ledger dan gate | Interaksi langsung | TDD antarmuka publik | — | Status per perilaku dan kontrol |
+| Debug | Review diff | Reproduksi | Sinyal diagnosis | — | Rekam sebab kegagalan |
+| Orkestrasi | Kebijakan risiko | Poteto Mode | Review dua aspek | — | Aturan sederhana |
+| Portabilitas | Bundle bukti | Playbook dan jejak | Dokumen handoff | Markdown | Uji pindah host dua arah |
 
-Skala penilaian: 0: Tidak ada, 1: Dasar, 2: Terbatas, 3: Memadai, 4: Lanjutan, 5: Luar Biasa.
-Candice dirancang untuk mencapai level 4-5 di seluruh dimensi kritis melalui pendekatan rekayasa independen.
+**Skor.** [CSV](scoring-matrix.csv) memakai enam kolom historis. Kolom standar gabungan tidak boleh dipakai sebagai baseline gabungan saat eksperimen. Karpathy dinilai sebagai pola pada tabel ini. N/V berarti belum tersedia hasil setara atau justifikasi per skor. Tidak ada skor numerik yang dipertahankan tanpa dasar. Nilai terukur kelak dilaporkan per host dan per metrik, tanpa merata-ratakan metode yang berbeda.

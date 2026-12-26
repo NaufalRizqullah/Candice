@@ -1,19 +1,20 @@
-# Peluang Inovasi (Innovation Opportunities)
+# Peluang yang layak diuji
 
-Berdasarkan riset dan celah kritis yang diidentifikasi, Candice mengusulkan beberapa peluang inovasi fundamental yang dirancang untuk memberikan keunggulan kompetitif tanpa menjadi sekadar kumpulan prompt.
+| Hipotesis awal | Pilihan paling ringan | Bukti yang dapat menggugurkan |
+|---|---|---|
+| Workflow adaptif (AEW) | [Aturan risiko](../product-design/workflow-concepts.md) dengan contoh pembanding | Perubahan sensitif salah masuk jalur rutin |
+| Konteks | Baca hanya sumber yang memengaruhi kriteria aktif | Sumber penting sering hilang |
+| Penyelesaian berbukti (EDC/PEG) | [Kontrak per aturan](original-mechanisms.md) | Status tidak lebih tepat daripada checklist |
+| Otonomi | Hormati izin host dan batasi eksekusi pada cek terpercaya | Langkah tak diizinkan atau terlalu banyak interupsi |
+| Belajar dari kegagalan | Pertahankan tes regresi untuk kesalahan berulang | Catatan bertambah tanpa penurunan pengulangan |
+| Dampak perubahan (ABRC) | Mulai dengan diff, compiler, LSP dan seluruh set tes terkait | Dampak tersembunyi tetap tinggi setelah langkah sederhana |
+| Biaya penggunaan skill | Satu pintu masuk, detail sesuai tugas | Biaya tiap tugas benar meningkat |
+| Kontinuitas | [Contoh pembeda serta kontrol yang dipertahankan](signature-capabilities.md) | Penerima tetap menebak alasan perubahan |
 
-## 1. Engine Rekayasa Adaptif (Adaptive Engineering Engine)
-- **Masalah:** Alur kerja kaku membuang waktu pada tugas kecil dan kurang mendalam pada tugas besar.
-- **Mekanisme Candice:** Menganalisis kompleksitas tugas, risiko keamanan, dan ukuran perubahan di awal untuk secara dinamis memilih profil alur kerja (Lightweight, TDD-Driven, atau Full Architectural Migration).
+## PPCK · pengetahuan proyek yang dapat ditinjau ulang
 
-## 2. Penyelesaian Berbasis Bukti (Evidence-Driven Completion)
-- **Masalah:** Agen sering mengklaim selesai secara prematur tanpa verifikasi nyata.
-- **Mekanisme Candice:** Mengharuskan agen melampirkan artefak bukti terstruktur (hasil eksekusi tes, laporan diff, verifikasi regresi) sebelum mengizinkan penutupan tiket.
+Pisahkan **catatan tugas** yang berakhir saat tugas ditutup dan **keputusan jangka panjang** yang masih dipakai di tugas lain. Satu keputusan mencatat ID, pernyataan, lingkup, sumber dan revisi, alasan, pemilik, tanggal pemeriksaan, kondisi pembatalan dan ID yang digantikan. Utamakan aturan yang telah dikonfirmasi dan rujuk kembali artefak asli.
 
-## 3. Analisis Dampak Perubahan Semantik (Semantic Change Impact Analysis)
-- **Masalah:** Perubahan kode merusak dependensi transitif atau kontrak eksternal yang tidak terlihat.
-- **Mekanisme Candice:** Membangun peta ketergantungan graf secara otomatis di sekitar kode yang akan diubah untuk menghitung *blast radius* sebelum patch ditulis.
+Contoh K-17 menyimpan keputusan bahwa transaksi wilayah khusus tetap berbayar, dengan rujukan AC-2 versi 2. Ketika kebijakan wilayah berganti, tandai K-17 perlu ditinjau. Jangan mewariskan status lulus atau menghapus rekam lama. Bila dua keputusan aktif saling bertentangan, tahan kriteria terkait sampai pemilik menentukan sumber yang berlaku. Jangan mengumpulkan percakapan, token akses atau data pelanggan.
 
-## 4. Kompilasi Pengetahuan Proyek Persisten (Persistent Project Knowledge Compounding)
-- **Masalah:** Hilangnya pemahaman proyek antar sesi.
-- **Mekanisme Candice:** Mengintegrasikan pola *LLM Wiki* Karpathy di mana agen secara otomatis memperbarui dokumentasi struktur, entitas, dan keputusan arsitektur di folder `docs/wiki/` setiap kali sumber baru ditambahkan atau fitur diimplementasikan.
+Muat tugas aktif dan referensi terkait saja. Tambahkan catatan baru hanya bila keputusan akan digunakan ulang dan tidak lebih baik diwujudkan dalam tes atau lint. Uji apakah wiki otomatis memang dibutuhkan melalui [ablasi](../validation/ablation-study-plan.md).

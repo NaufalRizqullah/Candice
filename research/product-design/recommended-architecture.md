@@ -1,29 +1,13 @@
-# Arsitektur yang Direkomendasikan (Recommended Architecture)
+# Rekomendasi arsitektur awal
 
-Candice merekomendasikan **Alternatif 2 (Modular Policy-Driven Core)** dengan struktur berlapis:
+**Satu skill dan pemeriksa lokal sebagai hipotesis PoC.** Pilihan akhir mengikuti hasil [perbandingan alternatif](architecture-alternatives.md). Modularitas berarti tanggung jawab terpisah, tanpa tuntutan layanan tersendiri.
 
-```mermaid
-graph TD
-    subgraph Core ["Platform-Independent Core"]
-        A[Adaptive Engine / AWS] --> B[Skill Modules / candice-*]
-        B --> C[Programmatic Evidence Gates / PEG]
-    end
+| Tanggung jawab | Masukan → keluaran | Batas |
+|---|---|---|
+| Instruksi host | Permintaan → kriteria, sumber dan contoh | Tidak menentukan sendiri ekspektasi yang belum disepakati |
+| Konfigurasi proyek tepercaya | ID cek → alat yang diizinkan beserta scope | Tidak mengambil perintah dari chat, bukti impor atau catatan tugas |
+| Pemeriksa lokal | Kontrak dan hasil eksekusi → [status](../innovation/original-mechanisms.md) | Hasil hanya sejauh cakupan kontrak |
+| Catatan lintas host | Status, sebab, rujukan dan langkah berikut → masukan penerima | Bukti impor harus diperiksa ulang |
+| Integrasi opsional | Hook atau CI → respons host | Terapkan izin dan batas kelanjutan per host |
 
-    subgraph Memory ["Persistence Layer"]
-        D[Persistent Wiki / docs/wiki/]
-        E[Project Rules / AGENTS.md]
-    end
-
-    subgraph Adapters ["Platform Adapters"]
-        F[Claude Code Adapter]
-        G[OpenAI Codex Adapter]
-        H[OpenCode Rune Adapter]
-    end
-
-    Adapters --> Core
-    Core --> Memory
-```
-
-- **Platform-Independent Core:** Berisi logika inti, manajemen skill, dan skrip verifikasi deterministik.
-- **Persistence Layer:** Menyimpan wiki proyek dan aturan spesifik.
-- **Platform Adapters:** Menerjemahkan instruksi agar kompatibel dengan Claude Code, OpenAI Codex, dan OpenCode.
+Tanpa Git atau identitas input yang dapat diperiksa, tolak penggunaan ulang otomatis. Simpan kegagalan dengan alasan. Lindungi catatan baru melalui penulisan atomik, deteksi konflik revisi dan penghilangan data sensitif. [PPCK](../innovation/innovation-opportunities.md) tetap eksperimen terpisah.

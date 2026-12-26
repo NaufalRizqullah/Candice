@@ -1,10 +1,12 @@
-# Konsep Workflow Candice (Workflow Concepts)
+# AEW · keputusan berdasarkan risiko
 
-Alur kerja operasional Candice dirancang dalam tiga mode utama berdasarkan kompleksitas:
+Mulai dengan aturan yang bisa dijelaskan, tanpa skor numerik. Masukan meliputi efek eksternal, reversibilitas, sensitivitas data, batas modul, perubahan kontrak, kelengkapan tes, riwayat gagal serta izin yang tersedia. Ukuran diff hanya petunjuk. Evaluasi sebelum kerja, setelah melihat diff, dan ketika kriteria berubah.
 
-1. **Fast-Fix Mode (Tugas Kecil / Bug Ringan):**
-   - Melewati fase spesifikasi berat. Langsung melakukan verifikasi tes fokus dan menutup tiket dengan bukti minimal.
-2. **Standard Feature Mode (Fitur Standar):**
-   - Menggunakan siklus lengkap: `candice-spec` -> `candice-implement` -> `candice-verify` -> `candice-wiki`.
-3. **Architectural Migration Mode (Perubahan Besar / Refactoring):**
-   - Melibatkan analisis dampak mendalam (*blast radius*), dekomposisi tugas DAG, dan peninjauan berlapis sebelum implementasi vertikal slice.
+| Urutan | Kondisi pertama yang berlaku | Tindakan | Contoh |
+|---|---|---|---|
+| 1 | Izin belum ada untuk aksi yang memerlukannya, sumber bertentangan atau risiko belum dapat dibatasi | Tahan aksi terkait, lanjutkan inspeksi aman, jelaskan apa yang diperlukan | Akses produksi belum diberikan |
+| 2 | Otorisasi, data sensitif, perubahan destruktif, publikasi, kontrak eksternal atau migrasi sulit dibalik | Rencana dampak, kontrol negatif, cara pulih dan peninjauan independen sebelum tindakan sensitif | Satu baris perubahan hak akses |
+| 3 | Perilaku berubah, pengaruh lintas modul atau verifikasi sebelumnya gagal | Contoh pembeda atau reproduksi, kontrol regresi dan cek lintas modul yang relevan | Ambang gratis ongkir diubah |
+| 4 | Perubahan lokal, jelas, dapat dibalik dan tidak memengaruhi perilaku | Cek fokus pada artefak dan review diff | Typo satu baris di README |
+
+Aturan ini menentukan kedalaman pemeriksaan, tidak memberikan izin baru. Eskalasi jika muncul risiko tambahan. Jangan turunkan jalur semata-mata karena anggaran token. Untuk refactor tanpa perubahan perilaku, gunakan contoh kesetaraan. Untuk dokumen yang dikonsumsi program, uji parser. Bandingkan dengan jalur tetap menggunakan [rencana ablasi](../validation/ablation-study-plan.md).

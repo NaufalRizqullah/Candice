@@ -1,29 +1,8 @@
-# Metodologi Riset
+# Metodologi audit revisi
 
-## 1. Pendekatan First-Principles
-Riset ini tidak hanya menyalin fitur dari framework referensi (GStack, PStack, dll.), tetapi menganalisis masalah dasar yang mereka coba pecahkan. Kami bertanya: "Mengapa ini berhasil? Di mana ini gagal? Apakah ada cara yang lebih efisien?"
-
-## 2. Sumber Data
-- **Repositori Primer:** GitHub garrytan/gstack, cursor/plugins (pstack), mattpocock/skills, karpathy/gist.
-- **Audit Teknis:** Analisis langsung pada file `SKILL.md`, `CLAUDE.md`, dan implementasi skrip.
-- **Uji Coba Eksperimental:** Menjalankan perintah dan mengamati perilaku agen (jika memungkinkan dalam lingkungan sandbox).
-
-## 3. Fase Riset
-- **Fase A - Penemuan Sumber:** Mengidentifikasi repositori dan melakukan audit teknis awal.
-- **Fase B - Ekstraksi Prinsip:** Mengidentifikasi filosofi rekayasa dan keputusan arsitektur.
-- **Fase C - Inventarisasi Skill:** Mendokumentasikan setiap kapabilitas yang ditemukan.
-- **Fase D - Riset Masalah:** Mengidentifikasi celah yang belum terpecahkan dalam framework saat ini.
-- **Fase E-G - Analisis Komparatif:** Membandingkan kekuatan, kelemahan, dan konflik antar framework.
-- **Fase H-I - Inovasi:** Mengusulkan mekanisme orisinal untuk Candice.
-
-## 4. Kriteria Evaluasi
-Setiap kapabilitas atau inovasi dievaluasi berdasarkan:
-1.  Efektivitas pemecahan masalah.
-2.  Efisiensi konsumsi token.
-3.  Kemudahan integrasi (portabilitas).
-4.  Kejelasan bukti keberhasilan (verifiability).
-
-## 5. Etika Riset
-- Memberikan atribusi yang tepat pada karya asli.
-- Mematuhi lisensi open-source.
-- Menjaga independensi produk Candice.
+1. Bandingkan master roadmap, 15 entri kit konsep, isi lokal dan review awal. Bedakan keadaan awal di commit `54ddd06` dari perubahan lokal. Dokumen perencanaan menunjukkan maksud, bukan bukti eksekusi.
+2. Ambil enam Git tree pada SHA tertentu, batasi Cursor ke PStack dan cek penanda pemotongan. Cocokkan set jalur dengan [indeks](../review/reference-index.csv) dan periksa revisi gist. [Aturan penghitungan](evidence/repository-snapshots.md).
+3. Pilih 21 entri untuk pemeriksaan isi berdasarkan kaitan dengan requirement, pekerjaan, uji, memori atau handoff. Periksa juga skrip pendukung dan kompetitor yang dapat membantah klaim pembeda. Catat versi, file, baris dan batas dalam [matriks](evidence/claim-evidence-matrix.csv). Klaim publik dan dokumentasi tidak dijadikan hasil benchmark.
+4. Bandingkan cara kerja, input, risiko salah interpretasi dan alternatif sederhana. Tahan skor 0–5 kecuali ada definisi per dimensi dan bukti pembanding yang setara. N/V tidak berarti fitur absen.
+5. Jalankan audit data dengan parser CSV, cek ID, tautan lokal dan kasus sintetis. Pisahkan percobaan kecil dari [evaluasi agen yang direncanakan](validation/benchmark-methodology.md). Simpan metode yang dapat menggugurkan usulan.
+6. Periksa [batas riset](06-research-limitations.md), [nama](governance/naming-conflict-analysis.md) dan [lisensi](governance/licensing-analysis.md). Rekomendasi reviewer tidak mengubah register persetujuan.

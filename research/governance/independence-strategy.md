@@ -1,6 +1,5 @@
-# Strategi Independensi Produk (Independence Strategy)
+# Independensi produk
 
-Untuk memastikan Candice menjadi produk independen yang otonom:
-1. **Implementasi Mandiri:** Tidak melakukan fork langsung pada repositori referensi; seluruh kode, skrip, dan dokumentasi ditulis dari awal berdasarkan prinsip yang diekstrak.
-2. **Identitas Unik:** Menggunakan namespace `candice-` dan alias teknis `CStack` yang terpisah dari identitas framework lain.
-3. **Arsitektur Portabel:** Dirancang agar tidak terkunci pada satu platform agent tertentu.
+Candice dirancang agar bekerja dengan tes lokal dan izin proyek. Tidak ada prasyarat memasang framework pembanding. Materi riset memuat interpretasi, metadata dan tautan ke sumber. Implementasi kelak ditulis dari kontrak dan kasus uji Candice.
+
+Nilai mekanisme bersama berdasarkan hasil terukur, dokumentasikan alternatif yang lebih ringan dan tinjau setiap dependensi sebelum adopsi. Keputusan nama publik mengikuti [penelusuran nama](naming-conflict-analysis.md).

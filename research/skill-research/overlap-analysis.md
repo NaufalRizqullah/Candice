@@ -1,18 +1,11 @@
-# Analisis Overlap
+# Kemampuan yang tumpang tindih
 
-Analisis ini membandingkan kapabilitas yang tumpang tindih di antara framework referensi (GStack, PStack, Matt Pocock's skills).
+| Kebutuhan | Contoh di [inventaris](complete-skill-inventory.md) | Keputusan desain |
+|---|---|---|
+| Memahami permintaan | gt-office-hours, mp-spec | Satu sumber kriteria. Klarifikasi hanya jika hasil berbeda. |
+| Memeriksa hasil | gt-ship, pt-prove, mp-tdd | Hubungkan observasi ke aturan dan tandai cek yang belum relevan. |
+| Memulihkan sesi | gt-checkpoint, pt-resume, mp-handoff, kh-wiki | Satu catatan tugas dengan referensi keputusan. |
+| Menjaga batas perubahan | pt-laziness, mp-review, gt-review | Tinjau kontrol yang harus tetap benar. |
+| Mencegah pengulangan | pt-lessons, pt-maintain | Beri prioritas pada regresi yang bisa diuji. |
 
-## 1. Matriks Overlap Fungsional
-
-| Kapabilitas | GStack (`gstack-ship`) | PStack (`poteto-mode`) | Matt Pocock (`implement` / `tdd`) | Analisis Overlap |
-|---|---|---|---|---|
-| **Eksekusi Tugas** | Ya (Linear Pipeline) | Ya (Playbooks) | Ya (`/implement`) | Ketiganya menyediakan mekanisme untuk mengeksekusi tugas terstruktur, tetapi dengan pendekatan berbeda: GStack menggunakan pipeline sprint, PStack menggunakan playbook modular dengan prinsip ketat, dan Pocock menggunakan eksekusi berbasis tiket dan TDD. |
-| **Pengujian / TDD** | Ya (Test-first di ship) | Ya ("Prove it works") | Ya (`/tdd` eksplisit) | Pocock memiliki skill TDD yang paling eksplisit dan mendalam. GStack dan PStack mewajibkan pengujian tetapi menyerahkannya pada alur umum. |
-| **Perencanaan Awal** | Ya (`/office-hours`) | Minimal (Menolak planning kaku) | Ya (`to-spec`) | GStack dan Pocock sangat menekankan klarifikasi awal sebelum coding, sementara PStack lebih percaya pada "code as spec" dengan iterasi cepat. |
-| **Manajemen Konteks** | Tidak eksplisit | Ya (`Guard the context window`) | Tidak eksplisit | PStack secara aktif memasukkan prinsip perlindungan jendela konteks dan delegasi sub-agen. |
-
-## 2. Konklusi Overlap untuk Candice
-- Pendekatan pipeline linear GStack terlalu kaku untuk eksplorasi cepat.
-- Pendekatan modular PStack dengan prinsip-prinsip inti sangat efisien tetapi membutuhkan model penalaran tinggi.
-- Pendekatan TDD Pocock sangat bagus untuk kualitas kode tetapi perlu diintegrasikan tanpa gesekan berlebih.
-- Candice akan mengadopsi modularitas PStack, disiplin TDD Pocock, dan mekanisme pencegahan asumsi GStack dalam bentuk yang disederhanakan dan independen.
+Memuat seluruh instruksi bersamaan bisa menduplikasi kerja. Ukur biaya aktual melalui [ablasi](../validation/ablation-study-plan.md).

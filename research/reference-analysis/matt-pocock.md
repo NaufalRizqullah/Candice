@@ -1,29 +1,5 @@
-# Analisis Referensi: Matt Pocock (Skills)
+# Matt Pocock · antarmuka yang bisa diuji
 
-## 1. Filosofi Engineering
-- **"Real Engineering, Not Vibe Coding":** Menolak pendekatan berbasis intuisi semata, menggantinya dengan loop feedback yang disiplin.
-- **Feedback Loops:** Mengandalkan tipe statis, akses browser, dan pengujian otomatis sebagai "speed limit".
+[TDD](https://github.com/mattpocock/skills/blob/6654f6b60cd9d5be8b54c6fafe44346dabeb3b76/skills/engineering/tdd/SKILL.md#L14-L38) membangun satu irisan perilaku pada satu waktu. [Implementasi](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/implement/SKILL.md#L7-L17) memakai spesifikasi dan cek bertahap. [Review](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/code-review/SKILL.md#L1-L11) memisahkan standar dan tujuan. [Handoff](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/handoff/SKILL.md#L8-L18) mencantumkan waktu dan mendorong pemeriksaan ulang kondisi yang berubah.
 
-## 2. Prinsip Desain Utama
-- **Red-Green-Refactor (Modified):** Menulis tes yang gagal dahulu, lalu kode minimal. Refactoring dipindahkan ke sesi review.
-- **Vertical Slice (Tracer Bullet):** Membangun fitur satu jalur end-to-end secara vertikal, bukan batch horizontal.
-- **Pre-agreed Seams:** Menentukan batas publik (boundary) untuk pengujian sebelum menulis kode.
-
-## 3. Mekanisme Kunci
-- **/tdd:** Mengarahkan agen untuk bekerja dengan siklus TDD yang ketat.
-- **/implement:** Menjalankan tugas yang sudah diputuskan tanpa fase klarifikasi tambahan (mencegah "redesign" yang tidak perlu).
-- **/diagnosing-bugs:** Loop diagnosis disiplin untuk bug sulit.
-
-## 4. Kekuatan (Strengths)
-- Sangat efektif dalam menghasilkan kode yang memiliki test coverage tinggi dan benar secara fungsional.
-- Menghindari anti-pola seperti "tautological tests" (tes yang hanya mengulang implementasi).
-- Komposabilitas skill yang baik.
-
-## 5. Kelemahan (Weaknesses)
-- Fase `/tdd` terkadang terasa lambat bagi developer yang ingin iterasi cepat.
-- Ketergantungan pada "pre-agreed seams" bisa membingungkan jika tidak didefinisikan dengan baik di awal (seperti yang diakui Matt Pocock dalam issue #607).
-
-## 6. Pelajaran untuk Candice
-- Mekanisme pengujian harus fokus pada **perilaku (behavior)**, bukan implementasi.
-- "Pre-agreed seams" adalah konsep krusial untuk verifikasi bukti fungsional di Candice.
-- Pemisahan antara "deciding what to build" (`/to-spec`) dan "implementing" (`/implement`) sangat efektif untuk menjaga fokus agen.
+**Pelajaran.** Kaitkan setiap ekspektasi dengan batas observasinya. Periksa bahwa tes mampu gagal untuk sebab yang dimaksud. Uji biaya dan manfaat saat tiket ambigu. Kebijakan commit Candice ditentukan oleh izin pengguna. C003, C016, C017 dan C043 di [matriks](../evidence/claim-evidence-matrix.csv).

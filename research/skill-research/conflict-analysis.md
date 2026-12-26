@@ -1,19 +1,13 @@
-# Analisis Konflik
+# Konflik pilihan kerja
 
-Analisis ini mengidentifikasi konflik instruksi dan filosofi antara framework referensi.
+Tidak semua sumber memberi aturan yang mutlak. Bandingkan keputusan dalam konteks pengguna.
 
-## 1. Konflik Utama
+| Ketegangan | Pilihan awal Candice | Risiko yang perlu diukur |
+|---|---|---|
+| Klarifikasi rinci atau langsung mulai | Ambil satu contoh yang memberi keluaran berbeda dan tanyakan hanya bila sumber belum cukup | Klarifikasi berlebih vs salah maksud |
+| TDD ketat atau cek langsung | Reproduksi dulu untuk bug yang aman diulang. Cek isi untuk perubahan dokumen | Tes semu vs overhead |
+| Otonomi atau kontrol | Ikuti izin aktif. Pisahkan penilaian dari tindakan yang menimbulkan efek eksternal | Interupsi atau efek tidak diinginkan |
+| Akumulasi memori atau konteks kecil | Bedakan keputusan jangka panjang dari bukti tugas sementara | Kehilangan informasi atau catatan usang |
+| Penggunaan ulang atau cek ulang | Pakai ulang hanya untuk input dan sumber yang dapat diverifikasi | Hasil basi vs waktu tunggu |
 
-### Konflik 1: Perencanaan Kaku vs "Code as Spec" (Pocock vs PStack)
-- **Matt Pocock / GStack:** Menekankan perencanaan eksplisit (`to-spec`, `/office-hours`) dan penentuan batas pengujian (*pre-agreed seams*) sebelum kode ditulis. Tujuannya adalah mencegah agen salah arah.
-- **Lauren Tan (PStack):** Menyatakan "I don't believe in planning. The best spec is code." Mengandalkan iterasi cepat dan perbaikan langsung (*prototyping*).
-- **Implikasi untuk Candice:** Candice harus mengadopsi *Adaptive Engineering Engine* (Inovasi H.1) yang menyesuaikan tingkat perencanaan berdasarkan kompleksitas tugas. Tugas kecil/sederhana langsung menggunakan pendekatan iteratif, sementara tugas arsitektural besar memerlukan spesifikasi dan penentuan batas (*seams*) yang jelas.
-
-### Konflik 2: Tentukan Batas Ketat vs Otonomi Cepat
-- Beberapa framework menuntut persetujuan manusia pada setiap tahap krusial, sementara yang lain menganjurkan otonomi penuh (*Never block on the human*).
-- **Implikasi untuk Candice:** Menggunakan *Risk-Aware Autonomy* (Inovasi H.4) di mana otonomi disesuaikan dengan tingkat risiko perubahan (reversibilitas, dampak keamanan, perubahan skema).
-
-### Konflik 3: Refactoring di Dalam TDD vs Pemisahan Sesi Review
-- **TDD Tradisional:** Red-Green-Refactor dilakukan dalam satu siklus yang sama.
-- **Matt Pocock:** Menghapus fase refactor dari `/tdd` karena agen jarang melakukannya dengan benar, memindahkannya ke sesi code review terpisah.
-- **Implikasi untuk Candice:** Mengikuti pendekatan Matt Pocock—memisahkan siklus Red-Green dari fase Refactoring/Code Review untuk hasil yang lebih bersih dan teruji.
+[Aturan risiko](../product-design/workflow-concepts.md) · [Prosedur verifikasi](../innovation/original-mechanisms.md)

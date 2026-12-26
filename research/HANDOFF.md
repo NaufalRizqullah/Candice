@@ -1,10 +1,7 @@
-# Handoff Document Update
+# Serah terima · 26 Desember 2026
 
-## Current Status
-Riset Candice (CStack) telah selesai sepenuhnya. Seluruh deliverable riset telah disimpan di direktori `research/`.
+Mulai dari [ringkasan](00-executive-summary.md), [contoh masalah](innovation/signature-capabilities.md) dan [register pemilik](08-owner-decision-register.md). [Review independen awal](../review/INDEPENDENT_REVIEW.md) merekam keadaan sebelum perbaikan. Gunakan [matriks revisi](review/REVISION_TRACEABILITY.md) untuk kondisi sekarang.
 
-## Last Completed Task
-Penyusunan seluruh dokumen riset, tata kelola, dan daftar keputusan owner.
+Jalankan `python -B research/validation/check_research.py` dan `python -B research/validation/contrast_study.py` dari root. Periksa `git status` agar berkas lokal yang belum terlacak ikut dipertimbangkan. CSV inventaris menjadi sumber untuk tampilan Markdown. Indeks 311 jalur tersimpan di `review/reference-index.csv`.
 
-## Next Recommended Action
-Menunggu persetujuan dari owner sebelum melanjutkan ke implementasi kerangka kerja.
+**Berikutnya.** Catat keputusan pemilik bila tersedia. Jika Stage 03 dipilih, definisikan pengguna, masalah, manfaat, batas MVP dan metrik. Kandidat pertama `candice-verify` masih usulan. Uji pembanding kuat dan checklist sebelum klaim diferensiasi. Implementasi, publikasi, lisensi dan nama final belum diputuskan.

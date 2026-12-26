@@ -1,7 +1,13 @@
-# Referensi Sumber (Source References)
+# Cara menelusuri bukti
 
-1. Garry Tan, *gstack repository*, https://github.com/garrytan/gstack
-2. Lauren Tan, *pstack (cursor/plugins)*, https://github.com/cursor/plugins/tree/main/pstack
-3. Matt Pocock, *skills repository*, https://github.com/mattpocock/skills
-4. Andrej Karpathy, *llm-wiki gist*, https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
-5. Academic & Industry Literature (2026): RigorBench, C-SWE / CHAINSWE, RELY-SE, TraceTrial-Bench.
+Mulai dari [registri](../03-source-registry.md). Gunakan ID di [matriks CSV](claim-evidence-matrix.csv) lalu buka `Source Reference`. URL GitHub untuk implementasi memuat commit, file dan rentang baris. Gist memakai revisi. Dokumentasi daring dan indeks nama dapat berubah setelah tanggal akses 26 Desember 2026. Tautan lokal di CSV relatif terhadap direktori ini.
+
+| Label | Arti |
+|---|---|
+| Static | Isi sumber, panduan atau kode telah dibaca pada lokasi yang dirujuk. Eksekusi tidak disimpulkan. |
+| Index count | Penghitungan dari pohon berkas pada [snapshot](repository-snapshots.md). |
+| Documented | Klaim atau fungsi yang dijelaskan pihak penerbit, termasuk permintaan publik. |
+| Literature | Hasil atau metode dalam publikasi, terbatas pada penelitian tersebut. |
+| Hypothesis | Usulan yang perlu diuji lewat eksperimen. |
+
+[Lisensi dan batas atribusi](../governance/licensing-analysis.md), [bibliografi](../reference-analysis/additional-references.md) dan [studi sintetis lokal](../validation/contrast-study.md) menggunakan bukti terpisah. Untuk memperbarui versi, simpan SHA baru bersama versi sebelumnya, cek ulang kutipan dan hitungan, lalu perbarui catatan batas. Jangan memutakhirkan angka tanpa revisi sumber.

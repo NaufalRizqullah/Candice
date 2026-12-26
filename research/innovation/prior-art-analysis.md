@@ -1,13 +1,32 @@
-# Analisis Prior Art
+# Pembanding dan batas klaim kebaruan
 
-Sebelum mengklaim inovasi, analisis prior art dilakukan terhadap mekanisme yang diusulkan:
+Audit statis 26 Desember 2026. Tautan GitHub mengunci versi. Bukti implementasi, panduan dan publikasi memiliki kekuatan yang berbeda. [Matriks klaim](../evidence/claim-evidence-matrix.csv) menyimpan rujukan per butir.
 
-1. **LLM Wiki / Persistent Knowledge:**
-   - *Prior Art:* Andrej Karpathy's `llm-wiki` gist (April 2026), Obsidian-based agent workflows, Notion/Confluence MCP sync.
-   - *Distinction Candice:* Candice mengintegrasikan wiki persisten langsung ke dalam struktur repositori kode (`docs/wiki/`) dengan pembaruan otomatis yang dipicu oleh skrip verifikasi agen, bukan sekadar catatan pribadi.
-2. **Task Decomposition & TDD:**
-   - *Prior Art:* Matt Pocock's skills (`/tdd`, `/implement`), PStack playbooks.
-   - *Distinction Candice:* Candice menghubungkan dekomposisi tugas langsung ke *Adaptive Engineering Engine* yang secara otomatis menentukan apakah TDD diperlukan berdasarkan analisis risiko kode.
-3. **Change Impact Analysis:**
-   - *Prior Art:* CodePlan (2024), Ripple (ICSE 2026), Athena.
-   - *Distinction Candice:* Integrasi ringan berbasis graf AST lokal dan riwayat commit yang dijalankan sebagai pra-cek sebelum agen menulis patch, tanpa memerlukan server eksternal yang berat.
+## Empat sumber utama
+
+| Sumber | Yang sudah ada | Implikasi untuk Candice |
+|---|---|---|
+| GStack | [Pencatatan dan penggunaan ulang](https://github.com/garrytan/gstack/blob/5e799b65190b66681baa41d6810e049fb21b4ea0/bin/gstack-evidence#L2-L66), [pemeriksaan bundle](https://github.com/garrytan/gstack/blob/5e799b65190b66681baa41d6810e049fb21b4ea0/lib/evidence-bundle.ts#L210-L235) serta [pemeriksaan rencana](https://github.com/garrytan/gstack/blob/5e799b65190b66681baa41d6810e049fb21b4ea0/ship/sections/plan-completion.md#L67-L113). Mode rerun membandingkan exit dengan catatan pada tree terkait. | Bedakan reproduksi hasil dan kebenaran ekspektasi. Tes lama dapat terulang dengan hasil sama meski syarat berubah. |
+| PStack | [Reproduksi pada permukaan yang sama](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/bug-fix.md#L7-L15), [pemeliharaan peta fitur](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/maintain-verification-skill/SKILL.md#L21-L39) dan [pemulihan sesi](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/session-pickup.md#L1-L11). | Uji apakah catatan ringkas mencukupi ketika tidak tersedia transkrip host sebelumnya. |
+| Matt Pocock | [Sinyal yang dapat gagal](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/diagnosing-bugs/SKILL.md#L18-L59), [uji perilaku](https://github.com/mattpocock/skills/blob/6654f6b60cd9d5be8b54c6fafe44346dabeb3b76/skills/engineering/tdd/SKILL.md#L14-L38) dan [handoff bertanggal](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/handoff/SKILL.md#L8-L18). | Bandingkan dengan handoff tertulis yang sudah baik. Ukur berapa syarat yang salah dipahami setelah revisi. |
+| Karpathy | [Wiki dengan sumber, sintesis, dan skema](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f/ac46de1ad27f92b28ac95459c782c07f6b8c964a). | Simpan keputusan jangka panjang bila berulang. Biarkan bukti eksekusi cepat kedaluwarsa tanpa mengubah riwayat keputusan. |
+
+## Pembanding langsung di luar empat referensi
+
+| Pembanding | Bukti yang ditinjau | Uji yang adil |
+|---|---|---|
+| **Kibi** | [Klaim berbatas dan signoff](https://github.com/Looted/kibi/blob/64745ecfcce73e0c3eb8666ac3eb204eb9c9bf82/README.md#L393-L402), [replay terhadap basis](https://github.com/Looted/kibi/blob/64745ecfcce73e0c3eb8666ac3eb204eb9c9bf82/packages/cli/src/commands/proof-replay-base.ts#L43-L65). Paling dekat untuk perubahan requirement dan bukti. | Ukur biaya setup dan pemulihan untuk satu tugas kecil, lalu ukur tugas berulang agar investasi basis pengetahuan tidak dirugikan. |
+| **Traceknot** | [Kewajiban dan putusan](https://github.com/Jin-Doh/traceknot/blob/ccd27352b18ddefe0f9f7691b3a03abe4f7e1f15/README.md#L86-L94), [snapshot index dan worktree](https://github.com/Jin-Doh/traceknot/blob/ccd27352b18ddefe0f9f7691b3a03abe4f7e1f15/system/runtime/git-snapshot.ts#L289-L303). | Berikan kewajiban sama lalu ubah ekspektasi. Nilai kelengkapan dan keterbacaan alasan. |
+| **agent-spec** | [Pemeriksaan fingerprint dan hasil](https://github.com/ZhangHanDong/agent-spec/blob/e67adf8ac8d02f48ddb4f0672847175dffb5dbe8/src/milestone/evidence.rs#L117-L155) serta [cakupan Cargo](https://github.com/ZhangHanDong/agent-spec/blob/e67adf8ac8d02f48ddb4f0672847175dffb5dbe8/README.md#L245-L258). | Bandingkan di proyek Rust biasa. Jangan memberi skor gagal bila runner tidak mendukung bahasa lain. |
+| **BeforeDone** | [Pengikatan bukti](https://github.com/rrrrrredy/beforedone/blob/f8cb5b42e371da250d0e3784c916e5d15f65f0c9/internal/evidence/validate.go#L44-L100) dan [batas pengujian semantik](https://github.com/rrrrrredy/beforedone/blob/f8cb5b42e371da250d0e3784c916e5d15f65f0c9/README.md#L98-L111). | Ubah syarat saja, lalu berkas relevan dan tidak relevan secara terpisah. Hitung tes ulang yang tidak perlu. |
+| **Codex–Claude Handoff** | [Rekaman tiap cek dan perubahan lokal](https://github.com/siglernir-ai/codex-claude-handoff/blob/d797c9abe8386d9a845f81036cdc71ee154d1a50/README.md#L933-L953). | Nilai waktu menemukan cek berikut dari kondisi lintas host yang setara. |
+| **SDD Skill** dan **Proof Verify** | [Penilai terpisah, uji basis dan mutasi](https://github.com/fpapleux/sdd-skill/blob/ba0c60407320f02ca94bd6b4410608e3398d9f54/skill/sdd/method/roles/verifier.md#L16-L44) serta [pembekuan kriteria](https://github.com/AnastasiyaW/codex-claude-code-config/blob/aba1b0075ad09ceb99181ef291c92a71f1beb568/skills/development/proof-verify/SKILL.md#L1-L25). | Uji perubahan tes dan pelonggaran asersi. Catat biaya reviewer tambahan. |
+| **Prove It** dan dua **AStack** | [Menantang kesimpulan](https://github.com/Pablo-aps/prove-it/blob/4c5a6426a620019239b094f8cd0721ee25af59d4/README.md#L32-L56), [bukti per revisi](https://github.com/arfan-rfn/astack/blob/4b7ce49dc301f4e226c117c37f9a58719c8bf266/skills/workflow-verify/SKILL.md#L6-L23), [pengiriman produk](https://github.com/ADWilkinson/astack/blob/6991e3f97885f1a1f921569872b3c84f4c3a2947/README.md#L66-L80). | Bandingkan laporan dengan checklist yang menanyakan bukti tandingan secara eksplisit. |
+
+## Mengapa fokus pada perubahan maksud
+
+[SWE-Gate](https://arxiv.org/abs/2609.04167) melaporkan 221 dari 644 perbaikan yang lulus uji fungsional belum memenuhi batasan review dalam eksperimen mereka. [Isu Codex](https://github.com/openai/codex/issues/36718) memuat usulan bukti penyelesaian. Keduanya memberi alasan menguji masalah, tetapi belum mengukur permintaan pasar untuk Candice.
+
+[IBM DOORS](https://www.ibm.com/docs/en/engineering-lifecycle-management-suite/doors/9.7.0?topic=tutorials-link-objects-trace-linked-information) sudah mengenal relasi yang perlu diperiksa setelah perubahan. [ClarifyGPT](https://arxiv.org/abs/2310.10996) mempelajari klarifikasi dan [riset ISSTA](https://2024.issta.org/details/issta-2024-papers/51/Oracle-Guided-Program-Selection-from-Large-Language-Models) memakai input pembeda antarprogram. Teknik-teknik ini adalah landasan terdahulu.
+
+**Posisi yang masih layak diuji.** Untuk satu tiket dengan syarat berubah, bisakah satu catatan singkat membawa perubahan ekspektasi, batas yang harus bertahan, dan bukti yang perlu diganti lintas host dengan beban setup kecil? Pengguna yang sudah punya sistem traceability lengkap mungkin mendapat sedikit nilai ekstra. Hipotesis kalah jika [checklist tandingan](../validation/benchmark-methodology.md) menyamai kualitas dan lebih murah.

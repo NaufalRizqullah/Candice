@@ -1,12 +1,14 @@
-# Katalog Skill Usulan Candice (Proposed Skill Catalog)
+# Enam kandidat skill · keputusan riset
 
-Katalog skill awal untuk Candice dirancang agar ringkas, modular, dan tidak mengalami redundansi:
+Belum ada skill terpasang. Satu kandidat untuk PoC, dua kandidat lanjutan, tiga ditunda. Konvensi penamaan mengikuti [panduan](skill-naming-conventions.md). Hasil menggunakan [aturan status yang sama](../innovation/original-mechanisms.md).
 
-| Skill ID | Nama Skill | Kategori | Deskripsi Singkat |
-|---|---|---|---|
-| `candice-init` | Project Initialization | Setup | Menginisialisasi struktur wiki proyek (`docs/wiki/`) dan file konfigurasi standar Candice. |
-| `candice-spec` | Specification & Seam Agreement | Planning | Menyusun spesifikasi tugas dan menentukan batas pengujian (*pre-agreed seams*) sebelum coding dimulai. |
-| `candice-implement` | Disciplined Implementation | Execution | Menjalankan implementasi berbasis tiket dengan loop TDD vertikal dan type checking. |
-| `candice-verify` | Evidence-Driven Verification | Verification | Menjalankan pemeriksaan bukti fungsional (test, lint, diff review) dan menghasilkan `evidence.json`. |
-| `candice-wiki` | Persistent Knowledge Updater | Memory | Memperbarui wiki persisten di akhir sesi untuk menjaga kontinuitas pengetahuan lintas sesi. |
-| `candice-review` | Code Review & Refactoring | Quality | Melakukan review kode untuk mendeteksi *slop*, regresi, dan hutang teknis. |
+| ID | Pemicu | Masukan dan konteks minimum | Alur dan dependensi | Keluaran | Verifikasi penerimaan | Bila gagal | Prioritas |
+|---|---|---|---|---|---|---|---|
+| `candice-verify` | Sebelum klaim selesai, setelah edit atau sesudah pindah agen | Kontrak lama dan aktif, scope kode, bukti, daftar cek tepercaya | Bandingkan aturan, pilih contoh, jalankan cek lokal, nilai hasil dan kontrol | Status per kriteria, alasan, bukti dan langkah berikut | Tes salah sasaran, bukti basi dan nol tes tidak boleh hijau. Kasus acuan harus lulus | Tahan kriteria tak pasti, laporkan prasyarat atau kegagalan dan usulkan cek ulang | PoC |
+| `candice-spec` | Kebutuhan ambigu atau berubah | Sumber permintaan, batas lama, aturan bisnis | Ekstrak ID, contoh pembeda dan larangan regresi bersama pemilik bila ambigu | Revisi kontrak dan alasan perubahan | Setiap syarat menunjuk sumber dan hasil yang dapat diamati. Tidak ada penghapusan diam-diam | Tanyakan satu kasus pembeda atau catat konflik | Sesudah PoC bila klarifikasi mahal |
+| `candice-implement` | Perilaku sudah disepakati | Tiket, tes dan modul terkait | Reproduksi, patch kecil, tes sasaran lalu regresi dengan runner proyek | Diff dan hasil eksekusi untuk verifikasi | Gagal karena gejala yang dimaksud sebelum perbaikan bila relevan dan lulus sesudahnya | Bedakan tes gagal, flake dan lingkungan tidak tersedia. Jangan longgarkan harapan | Sesudah PoC bila alur berulang |
+| `candice-init` | Repo baru butuh penyiapan | Panduan dan manifest lokal | Deteksi alat baca-saja, usulkan konfigurasi, tulis sesuai izin | Peta cek lokal | Jalankan dua kali tanpa menggandakan atau menimpa pengaturan | Laporkan konflik dan pertahankan berkas awal | Tunda sampai biaya setup terukur |
+| `candice-review` | Perlu telaah terpisah sebelum menerima patch | Diff, kontrak, tes dan batas perubahan | Bandingkan dampak dengan syarat. Cari asersi dilemahkan dan perubahan tak diminta | Temuan dengan lokasi, dampak dan langkah reproduksi | Terapkan pada patch dengan regresi dan kontrol bersih | Nyatakan keterbatasan akses. Setiap patch lanjutan membatalkan bukti terkait | Tunda, gunakan review host |
+| `candice-wiki` | Keputusan digunakan lagi di tugas berbeda | Catatan tervalidasi, sumber dan revisi | Rekonsiliasi konflik, tautkan ke sumber, arsipkan yang digantikan | Indeks keputusan lintas tugas | Perubahan sumber memicu peninjauan. Tidak ada duplikasi atau rahasia | Pertahankan versi lama dan tandai konflik tanpa menimpa | Tunda, cukup catatan tugas |
+
+**Pilihan desain.** Handoff adalah satu keluaran verifikasi. Routing risiko menjadi aturan bersama. Pemeriksaan deterministik merupakan fungsi skrip lokal pada fase implementasi. Tidak perlu membuat perintah tersendiri untuk setiap langkah. Ukur dampaknya dengan [metrik](../validation/evaluation-metrics.md).

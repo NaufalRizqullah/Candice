@@ -1,19 +1,21 @@
-# Hubungan Antar Skill (Skill Relationships)
+# Hubungan kapabilitas
 
-Grafik hubungan alur kerja antar skill Candice:
+Pada percobaan pertama, pemilik menyediakan kontrak kecil dan host melakukan perubahan dengan alat yang biasa dipakai. Hanya `candice-verify` yang diusulkan menjadi skill khusus.
 
 ```mermaid
-graph TD
-    A[User Request] --> B[candice-init / candice-spec]
-    B --> C[candice-implement]
-    C --> D[candice-verify]
-    D -->|Evidence Invalid| C
-    D -->|Evidence Valid| E[candice-review]
-    E --> F[candice-wiki]
-    F --> G[Task Completed & Committed]
+flowchart TD
+    A[Permintaan dan revisi kontrak] --> B{Ekspektasi jelas?}
+    B -->|Belum| C[Contoh pembeda untuk klarifikasi]
+    C --> A
+    B -->|Ya| D[Perubahan kecil oleh host]
+    D --> E[candice-verify]
+    E --> F[Status per aturan dan langkah berikut]
+    F -->|Perlu perbaikan| D
+    F -->|Pindah host| G[Periksa ulang sumber dan bukti]
+    G --> E
+    F -->|Terbukti| H[Review sesuai risiko]
+    H -->|Ada edit| E
+    H -->|Selesai| I[Ringkasan untuk pengguna]
 ```
 
-- **`candice-spec`** mendefinisikan apa yang akan dikerjakan.
-- **`candice-implement`** mengeksekusi kode berdasarkan spesifikasi.
-- **`candice-verify`** bertindak sebagai gerbang bukti (*Evidence Gate*).
-- **`candice-wiki`** mengompilasi pengetahuan baru ke memori persisten.
+Jika prasyarat hilang, berhenti dengan alasan. Hindari pengulangan tanpa perubahan input. Tidak ada commit, push atau rilis otomatis. [Katalog](proposed-skill-catalog.md) membedakan langkah host dan kandidat skill.

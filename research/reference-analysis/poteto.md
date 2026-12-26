@@ -1,31 +1,7 @@
-# Analisis Referensi: Lauren Tan (PStack)
+# PStack · memilih cara kerja dan mengamati hasil
 
-## 1. Filosofi Engineering
-- **"Anti-Slop":** AI cenderung menulis kode "slop" (berlebihan atau kurang berkualitas). PStack fokus pada kualitas di atas throughput.
-- **"Go Deep First":** Jika ingin cepat, selami masalah secara mendalam terlebih dahulu.
-- **Fearless Parallelism:** Memungkinkan banyak agen bekerja secara paralel dengan kepercayaan tinggi karena setiap agen mengikuti prinsip rekayasa yang ketat.
+[Poteto Mode](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/SKILL.md#L106-L110) merutekan tugas ke playbook. [Hitungan dua revisi](../evidence/repository-snapshots.md) menjelaskan mengapa 24 prinsip dan 22 playbook hanya tepat untuk versi pembanding dalam audit ini. Salah satu alur awal bahkan membahas perencanaan bertahap.
 
-## 2. Prinsip Desain Utama
-- **Laziness Protocol:** Bias terhadap penghapusan (deletion) dan perubahan sekecil mungkin.
-- **Foundational Thinking:** Prioritas pada tipe data dan struktur sebelum logika.
-- **Redesign from First Principles:** Mengintegrasikan persyaratan baru sebagai asumsi dasar, bukan sekadar tempelan.
-- **Prove It Works:** Verifikasi terhadap artefak nyata, bukan sekadar "it compiles".
+[Bug fix](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/bug-fix.md#L7-L15) menuntut reproduksi pada permukaan yang sama. [Pemulihan sesi](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/session-pickup.md#L1-L11) juga memeriksa klaim terdahulu. [Pelajaran berulang](https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-encode-lessons-in-structure/SKILL.md#L1-L11) dapat diubah menjadi pemeriksaan.
 
-## 3. Mekanisme Kunci
-- **/poteto-mode:** Entry point utama yang memilih dari 22 playbooks.
-- **Playbooks:** Set instruksi spesifik untuk berbagai jenis tugas (refactoring, debugging, dll.).
-- **Principles Index:** 24 prinsip pendek yang diindeks secara dinamis.
-
-## 4. Kekuatan (Strengths)
-- Sangat kuat dalam mencegah degradasi kualitas kode (anti-slop).
-- Fokus pada struktur data ("Get the data structures right so downstream code becomes obvious").
-- Mekanisme sub-agent yang terorganisir (`poteto-agent`).
-
-## 5. Kelemahan (Weaknesses)
-- Kurangnya penekanan pada fase perencanaan formal (Lauren Tan menyatakan kurang percaya pada planning tradisional, lebih pada "code as spec").
-- Kompleksitas prinsip mungkin memerlukan model dengan penalaran tinggi (seperti Claude 3.5 Sonnet/Opus).
-
-## 6. Pelajaran untuk Candice
-- "Laziness Protocol" adalah kunci untuk efisiensi token dan kesederhanaan kode.
-- "Foundational Thinking" harus menjadi dasar dalam desain skill arsitektur Candice.
-- Penggunaan sub-agent khusus untuk tugas tertentu dapat meningkatkan keandalan.
+**Pelajaran.** Utamakan perubahan kecil dan uji perilaku langsung. Biaya koordinasi dan portabilitas alat host perlu diukur. C002, C012–C015 dan C044 di [matriks](../evidence/claim-evidence-matrix.csv).

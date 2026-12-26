@@ -1,9 +1,9 @@
-# Filosofi Rekayasa Candice (Engineering Philosophy)
+# Filosofi engineering yang diusulkan
 
-Candice (CStack) dibangun di atas pilar-pilar filosofi berikut:
+1. Mulai dari perilaku yang bisa diamati pengguna. Jelaskan syarat yang berubah dan yang tetap.
+2. Cari contoh yang dapat membantah klaim keberhasilan. Satu cek yang tepat lebih informatif daripada jumlah perintah.
+3. Pertahankan lingkup sekecil mungkin dan sesuaikan kedalaman review dengan risiko.
+4. Simpan alasan keputusan beserta sumbernya. Nilai ulang bukti eksekusi ketika input berubah.
+5. Hormati izin host. Pengguna perlu dapat membaca hasil dan mengulang pemeriksaan tanpa platform tertentu.
 
-1. **Evidence Over Intuition (Bukti di Atas Intuisi):** Jangan pernah percaya agen berkata "selesai" tanpa artefak bukti pengujian yang dapat diverifikasi secara programmatik.
-2. **Adaptive Rigor (Disiplin Adaptif):** Proses rekayasa harus disesuaikan dengan ukuran dan risiko tugas. Bug sebaris tidak memerlukan birokrasi arsitektur, tetapi migrasi sistem membutuhkan verifikasi ketat.
-3. **Compounding Memory (Memori yang Terakumulasi):** Pengetahuan proyek tidak boleh hilang begitu sesi chat ditutup. Pengetahuan harus diakumulasikan ke dalam struktur persisten yang hidup berdampingan dengan kode.
-4. **Radical Simplicity (Kesederhanaan Radikal):** Hindari abstraksi spekulatif, kode berlebih (*slop*), dan instruksi prompt yang membengkak. Bias pada penghapusan dan perubahan terkecil yang menyelesaikan masalah.
-5. **Platform Independence (Independensi Platform):** Inti rekayasa Candice tidak terikat pada satu platform agen tertentu, dapat dijalankan di Claude Code, OpenAI Codex, maupun OpenCode (Rune).
+[Contoh penerapan](../innovation/signature-capabilities.md) · [Risiko](../governance/risk-assessment.md)

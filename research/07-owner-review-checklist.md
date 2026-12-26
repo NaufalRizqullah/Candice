@@ -1,7 +1,9 @@
-# Owner Review Checklist
+# Agenda review pemilik
 
-- [ ] Meninjau Visi Produk dan Filosofi Engineering Candice.
-- [ ] Menyetujui taksonomi skill usulan dan konvensi penamaan.
-- [ ] Menyetujui arsitektur yang direkomendasikan (*Modular Policy-Driven Core*).
-- [ ] Menyetujui inovasi utama (*Evidence-Driven Completion* dan *Persistent Compounding Wiki*).
-- [ ] Memberikan lampu hijau untuk melanjutkan ke Fase Implementasi Core Engine.
+- [ ] Nilai [hasil 13 revisi](review/REVISION_TRACEABILITY.md) dan [batas audit](06-research-limitations.md).
+- [ ] Pilih pengguna awal dan nilai [contoh pembeda](innovation/signature-capabilities.md).
+- [ ] Tinjau apakah checklist dan pembanding cukup kuat untuk [membatalkan hipotesis](validation/acceptance-criteria.md).
+- [ ] Tentukan apakah ruang lingkup awal cukup satu skill dan dua host.
+- [ ] Catat keputusan melanjutkan ke Stage 03 atau revisi lanjutan pada [register](08-owner-decision-register.md).
+
+Nama dan lisensi final tidak harus diputuskan untuk mengevaluasi konsep. Agenda ini tidak mencakup publikasi atau implementasi.

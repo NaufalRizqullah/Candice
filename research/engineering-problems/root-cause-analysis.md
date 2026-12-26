@@ -1,15 +1,10 @@
-# Analisis Akar Masalah (Root Cause Analysis)
+# Hipotesis akar masalah
 
-Analisis ini membedah akar penyebab dari kegagalan umum agen coding AI berdasarkan data empiris dan literatur terkini (seperti RigorBench dan kajian SWE-bench).
+| Gejala | Penjelasan yang bersaing | Cara memisahkan |
+|---|---|---|
+| Tes lulus tetapi penerimaan salah | Ekspektasi berubah, tes hanya memeriksa proksi, asersi lemah atau kontrol tak ada | Bekukan kode lalu ubah syarat. Ulangi dengan syarat sama dan tes dilemahkan. |
+| Sesi baru salah melanjutkan | Catatan lama, status lokal berbeda atau sumber tidak bisa dibuka | Pisahkan kondisi host sama, host berbeda dan akses sumber hilang. |
+| Perbaikan berantai memburuk | Ketergantungan antarbug, keputusan lama atau anggaran konteks | Bandingkan urutan dengan dan tanpa catatan keputusan pada kondisi repo yang sama. |
+| Terlalu banyak pekerjaan | Penilaian risiko buruk atau proses terlalu umum | Bandingkan typo dan perubahan otorisasi berukuran sama. |
 
-## 1. Akar Penyebab: "Outcome-Only Optimization"
-- **Gejala:** Agen dinilai hanya dari hasil akhir (apakah tes lulus di akhir), mengabaikan proses disiplin rekayasa.
-- **Akar Masalah:** Sebagian besar harness tidak menegakkan disiplin proses (perencanaan, verifikasi inkremental, isolasi konteks). Agen melakukan *trial-and-error* liar yang menghasilkan kode "slop".
-
-## 2. Akar Penyebab: "Append-Only Context Pollution"
-- **Gejala:** Kinerja agen menurun drastis setelah 100k token atau dalam sesi panjang.
-- **Akar Masalah:** Arsitektur konversial agen bersifat *append-only* (semua tool output, error log, dan dialog lama menumpuk dalam satu jendela), menenggelamkan instruksi sistem dan aturan penting.
-
-## 3. Akar Penyebab: "Implicit Dependency Blindness"
-- **Gejala:** Perubahan kode lokal merusak modul lain yang tidak diimpor secara langsung (misalnya payload API, skema database, atau konsumer lintas repositori).
-- **Akar Masalah:** Agen hanya melihat file yang sedang diedit atau file yang secara eksplisit dipanggil via grep, tanpa pemetaan graf ketergantungan transitif (*transitive dependents*).
+Tidak ada ambang token universal yang dipakai. [ChainSWE dan CAT](../reference-analysis/additional-references.md) memberi konteks untuk desain eksperimen.

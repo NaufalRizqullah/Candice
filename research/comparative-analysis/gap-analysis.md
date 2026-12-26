@@ -1,16 +1,11 @@
-# Analisis Kritis Celah (Critical Gap Analysis)
+# Celah yang perlu divalidasi
 
-Berdasarkan perbandingan komparatif di atas, berikut adalah celah kritis dalam ekosistem agen coding saat ini yang menjadi fokus inovasi Candice:
+Pertanyaan utama adalah apakah kombinasi perilaku berubah dan kontrol tetap dapat dibawa antarhost secara murah pada satu tugas kecil. [Pembanding](../innovation/prior-art-analysis.md) telah mencakup gate, routing, memori dan replay dalam berbagai bentuk.
 
-1. **Kurangnya Penegakan Bukti Programmatik (Lack of Programmatic Evidence Enforcement):**
-   - *Celah:* Agen bebas mengetik "Task completed successfully" tanpa sistem memverifikasi artefak secara otomatis.
-   - *Solusi Candice:* *Evidence-Driven Completion Gates* yang memblokir perintah selesai jika tes, lint, dan verifikasi diff belum tereksekusi dan tercatat.
-2. **Ketiadaan Engine Workflow Adaptif (Absence of Adaptive Workflow Engine):**
-   - *Celah:* Semua tugas diperlakukan sama—tugas satu baris typo melewati proses yang sama dengan migrasi arsitektur besar.
-   - *Solusi Candice:* *Adaptive Engineering Engine* yang menilai risiko dan kompleksitas tugas untuk memilih kedalaman proses yang tepat.
-3. **Ledakan Konteks Lintas Sesi (Cross-Session Context Explosion):**
-   - *Celah:* Riwayat chat yang menumpuk atau hilangnya memori proyek saat pindah sesi/agen.
-   - *Solusi Candice:* Integrasi *LLM Wiki* persisten dan *AST-Guided Memory* untuk mempertahankan konteks terstruktur secara eksternal.
-4. **Kurangnya Analisis Radius Ledakan Otomatis (Missing Automated Blast Radius Analysis):**
-   - *Celah:* Agen mengubah kode tanpa mengetahui dependensi transitif atau kontrak serialisasi di luar file yang dibaca.
-   - *Solusi Candice:* *Semantic Change Impact Analysis* berbasis graf ketergantungan sebelum patch diterapkan.
+| Hipotesis | Bukti terdekat | Hal yang belum diketahui |
+|---|---|---|
+| Bukti dapat salah dipakai ketika syarat berubah tanpa perubahan kode | C008–C011, C021, C024–C025 | Apakah ringkasan pembeda mengurangi penerimaan keliru pada T02? |
+| Kontrol yang tidak boleh berubah mudah terlewat | C013, C018, C026, C030 | Apakah pengecualian tetap terjaga tanpa review tambahan pada T04? |
+| Sesi baru dapat menerima laporan yang sudah usang | C014, C016, C019, C020 | Apakah penerima dapat memilih tes berikut pada T12 tanpa chat? |
+
+[Daftar bukti](../evidence/claim-evidence-matrix.csv) · [Kasus](../validation/benchmark-scenarios.md). Tidak ada dasar untuk menyimpulkan semua framework lain gagal pada kasus tersebut.

@@ -1,7 +1,46 @@
-Claim ID,Claim Statement,Source Reference,Verification Status
-C001,GStack enforces complete coverage via Boil the Ocean philosophy.,gstack/ETHOS.md,Verified
-C002,PStack uses 24 core principles and poteto-mode.,cursor/plugins/pstack,Verified
-C003,Matt Pocock uses red-green-refactor TDD without internal refactoring step in skill.,mattpocock/skills,Verified
-C004,Karpathy proposes LLM Wiki for persistent compounding knowledge.,karpathy/gist,Verified
-C005,Candice introduces Programmatic Evidence Gates (PEG) for completion.,Candice Innovation,Proposed
-C006,Candice introduces Persistent Compounding Wiki (PPCK).,Candice Innovation,Proposed
+Claim ID,Claim Statement,Source Reference,Verification Status,Limit
+C001,GStack menyarankan cakupan lengkap dalam batas yang ditentukan pada versi rujukan.,https://github.com/garrytan/gstack/blob/103a1b35dc627ba1efa5ddc74f572b9a2f7f9a9d/ETHOS.md#L34-L43,Static,"Filosofi, bukan hasil cakupan."
+C002,Snapshot pembanding PStack memiliki 24 berkas prinsip dan 22 playbook Poteto.,https://github.com/cursor/plugins/tree/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills,Index count,"Hitung dari indeks, lihat repository-snapshots.md. Angka versi lama berbeda."
+C003,Matt memisahkan refactoring dari siklus tes merah dan hijau.,https://github.com/mattpocock/skills/blob/6654f6b60cd9d5be8b54c6fafe44346dabeb3b76/skills/engineering/tdd/SKILL.md#L14-L38,Static,Instruksi pada versi rujukan.
+C004,"Karpathy membedakan sumber mentah, wiki dan skema pemeliharaan.",https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f/ac46de1ad27f92b28ac95459c782c07f6b8c964a,Static,"Pola, tanpa pengukuran efisiensi."
+C005,Pemeriksa Candice dapat mengurangi klaim selesai yang salah.,../validation/benchmark-scenarios.md,Hypothesis,Bandingkan dengan checklist dan pembanding langsung.
+C006,Catatan tugas ringkas dapat menekan biaya pemulihan sesi.,../validation/ablation-study-plan.md,Hypothesis,Uji pemulihan dua arah.
+C007,GStack mengubah rumusan filosofi menjadi Boil the Ocean.,https://github.com/garrytan/gstack/blob/5e799b65190b66681baa41d6810e049fb21b4ea0/ETHOS.md#L35-L58,Static,"Snapshot pembanding, tetap ada batas lingkup."
+C008,GStack mencatat eksekusi dan memperhitungkan jumlah tes serta kebaruan kondisi kerja.,https://github.com/garrytan/gstack/blob/5e799b65190b66681baa41d6810e049fb21b4ea0/bin/gstack-evidence#L2-L66,Static,Dukungan bergantung pada runner. Nilai unknown dibedakan dari nol.
+C009,GStack menyertakan Stop hook untuk perintah terpercaya.,https://github.com/garrytan/gstack/blob/5e799b65190b66681baa41d6810e049fb21b4ea0/bin/gstack-verify-gate#L1-L25,Static,Bersyarat pada konfigurasi dan kepercayaan.
+C010,GStack dapat memeriksa kembali klaim impor lewat eksekusi ulang pada tree yang sesuai.,https://github.com/garrytan/gstack/blob/5e799b65190b66681baa41d6810e049fb21b4ea0/lib/evidence-bundle.ts#L210-L235,Static,Perbandingan exit tidak membuktikan cakupan perilaku.
+C011,GStack mengklasifikasikan cara memeriksa item rencana.,https://github.com/garrytan/gstack/blob/5e799b65190b66681baa41d6810e049fb21b4ea0/ship/sections/plan-completion.md#L67-L113,Static,Cakupan audit rencana.
+C012,PStack memilih playbook sesuai tugas.,https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/SKILL.md#L106-L110,Static,"Instruksi pemilihan, bukan hasil pengukuran."
+C013,PStack menguji kembali gejala pada permukaan yang sama.,https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/bug-fix.md#L7-L15,Static,Aturan perbaikan bug.
+C014,PStack memeriksa klaim yang diwarisi saat memulihkan sesi.,https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/poteto-mode/playbooks/session-pickup.md#L1-L11,Static,Ketersediaan jejak lokal bervariasi.
+C015,PStack menjaga kesesuaian peta fitur dengan sumber dan sesi aplikasi.,https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/maintain-verification-skill/SKILL.md#L21-L39,Static,Membutuhkan akses ke aplikasi.
+C016,"Matt menyarankan handoff bertanggal, referensi artefak dan penyamaran data.",https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/handoff/SKILL.md#L8-L18,Static,"Panduan, bukan jaminan eksekusi."
+C017,Matt meminta sinyal diagnosis yang dapat gagal pada bug terkait.,https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/diagnosing-bugs/SKILL.md#L18-L59,Static,Tidak semua bug mudah direproduksi.
+C018,"Pemeriksa SDD menilai asersi per skenario, termasuk pembuktian di basis dan perubahan.",https://github.com/fpapleux/sdd-skill/blob/ba0c60407320f02ca94bd6b4410608e3398d9f54/skill/sdd/method/roles/verifier.md#L16-L44,Static,Sebagian langkah bergantung pada mode skrip.
+C019,"Codex–Claude Handoff mendeskripsikan hasil cek, HEAD dan kondisi lokal.",https://github.com/siglernir-ai/codex-claude-handoff/blob/d797c9abe8386d9a845f81036cdc71ee154d1a50/README.md#L933-L953,Documented,"Deskripsi proyek, belum diuji lokal."
+C020,BeforeDone memeriksa keterikatan bukti dan verdict terakhir.,https://github.com/rrrrrredy/beforedone/blob/f8cb5b42e371da250d0e3784c916e5d15f65f0c9/internal/evidence/validate.go#L44-L100,Static,Dokumentasi mengakui batas cakupan semantik.
+C021,agent-spec membandingkan masukan dan integritas hasil serta menandai bukti usang.,https://github.com/ZhangHanDong/agent-spec/blob/e67adf8ac8d02f48ddb4f0672847175dffb5dbe8/src/milestone/evidence.rs#L117-L155,Static,Batas runner lihat README.
+C022,"Traceknot mendeskripsikan kewajiban, bukti dan putusan berbasis risiko.",https://github.com/Jin-Doh/traceknot/blob/ccd27352b18ddefe0f9f7691b3a03abe4f7e1f15/README.md#L86-L94,Documented,Deskripsi proyek.
+C023,Traceknot menghitung identitas snapshot termasuk index dan worktree.,https://github.com/Jin-Doh/traceknot/blob/ccd27352b18ddefe0f9f7691b3a03abe4f7e1f15/system/runtime/git-snapshot.ts#L289-L303,Static,"Kode sumber, tanpa pengukuran runtime."
+C024,Kibi mendeskripsikan tes batas dan ringkasan perubahan requirement.,https://github.com/Looted/kibi/blob/64745ecfcce73e0c3eb8666ac3eb204eb9c9bf82/README.md#L393-L402,Documented,Penjelasan produk.
+C025,Kibi menyediakan mode replay terhadap versi dasar termasuk staged.,https://github.com/Looted/kibi/blob/64745ecfcce73e0c3eb8666ac3eb204eb9c9bf82/packages/cli/src/commands/proof-replay-base.ts#L43-L65,Static,"Antarmuka di kode, tidak diukur."
+C026,Prove It mengusulkan pengujian atas kesimpulan dan asersi yang dilemahkan.,https://github.com/Pablo-aps/prove-it/blob/4c5a6426a620019239b094f8cd0721ee25af59d4/README.md#L32-L56,Documented,Panduan publik.
+C027,Proof Verify memisahkan penetapan kriteria dan verifikasi independen.,https://github.com/AnastasiyaW/codex-claude-code-config/blob/aba1b0075ad09ceb99181ef291c92a71f1beb568/skills/development/proof-verify/SKILL.md#L1-L25,Static,Instruksi prosedural.
+C028,AStack Arfan menyertakan catatan pemeriksaan per perjalanan dan revisi.,https://github.com/arfan-rfn/astack/blob/4b7ce49dc301f4e226c117c37f9a58719c8bf266/skills/workflow-verify/SKILL.md#L6-L23,Static,"Panduan, integrasi lain opsional sesuai konteks."
+C029,AStack Wilkinson memadukan pekerjaan hingga verifikasi pengguna dan publikasi.,https://github.com/ADWilkinson/astack/blob/6991e3f97885f1a1f921569872b3c84f4c3a2947/README.md#L66-L80,Documented,Produk berbeda dengan nama serupa.
+C030,SWE-Gate melaporkan 221 dari 644 perbaikan lolos fungsi namun gagal memenuhi batasan review.,https://arxiv.org/abs/2609.04167,Literature,"Preprint, khusus eksperimen penulis."
+C031,ChainSWE melaporkan penurunan hingga 70% pada rangkaian tugas.,https://aclanthology.org/2026.emnlp-main.371/,Literature,EMNLP 2026. Tidak mengisolasi satu penyebab universal.
+C032,Input pembeda pernah dipakai untuk memilih program dengan keluaran berbeda.,https://2024.issta.org/details/issta-2024-papers/51/Oracle-Guided-Program-Selection-from-Large-Language-Models,Literature,"Konteks pemilihan program, bukan pemulihan sesi."
+C033,ClarifyGPT mempelajari klarifikasi maksud dalam pembuatan kode.,https://arxiv.org/abs/2310.10996,Literature,"Studi terkait, bukan bukti keunggulan."
+C034,Dokumentasi Codex mencantumkan penemuan skill di .agents/skills.,https://developers.openai.com/codex/skills/,Documented,Perilaku versi lokal belum diuji.
+C035,Dokumentasi Claude Code menjelaskan SKILL.md dan pemanggilan eksplisit.,https://code.claude.com/docs/en/skills,Documented,Konfigurasi pengguna bisa berbeda.
+C036,Codex mendokumentasikan permintaan kelanjutan melalui Stop.,https://developers.openai.com/codex/hooks/,Documented,Tidak membuktikan pemblokiran merge.
+C037,Claude mendokumentasikan Stop dan pembatasan kelanjutan.,https://code.claude.com/docs/en/hooks#stop,Documented,Tidak membuktikan pemblokiran merge.
+C038,OpenCode mendokumentasikan direktori .opencode/skills.,https://opencode.ai/docs/skills/,Documented,Di luar cakupan uji pertama.
+C039,Contoh pembeda dan kontrol regresi saat serah terima dapat menekan kesalahan interpretasi.,../innovation/signature-capabilities.md,Hypothesis,Hipotesis utama. Wajib menguji beban tambahan dan penolakan keliru.
+C040,CStack digunakan proyek di ekosistem Claude Code.,https://github.com/irg1008/cstack,Documented,"Keterlihatan publik, tanpa kesimpulan hak merek."
+C041,CStack digunakan proyek untuk Codex.,https://github.com/parthav09/cstack,Documented,"Keterlihatan publik, tanpa kesimpulan hak merek."
+C042,GStack menyesuaikan review dengan reversibilitas perubahan.,https://github.com/garrytan/gstack/blob/5e799b65190b66681baa41d6810e049fb21b4ea0/ship/SKILL.md#L66-L70,Static,Kebijakan tertulis pada skill pengiriman.
+C043,Matt meninjau standar repo dan kesesuaian spesifikasi secara terpisah.,https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/code-review/SKILL.md#L1-L11,Static,Instruksi review.
+C044,PStack menyarankan mengubah pelajaran berulang menjadi pemeriksaan struktural.,https://github.com/cursor/plugins/blob/3f7f415a493a0d5d42c8a178469f0146e8e7f6a1/pstack/skills/principle-encode-lessons-in-structure/SKILL.md#L1-L11,Static,Usulan proses.
+C045,Pengguna meminta pelaporan penyelesaian berbasis bukti dalam isu Codex.,https://github.com/openai/codex/issues/36718,Documented,"Satu sinyal kebutuhan, bukan ukuran pasar atau fitur resmi."

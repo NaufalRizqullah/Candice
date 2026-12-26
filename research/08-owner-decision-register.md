@@ -1,8 +1,14 @@
-# Owner Decision Register
+# Register keputusan pemilik
 
-| Decision ID | Subject | Options Considered | Recommended Decision | Status | Owner Approval |
+Status tetap terbuka hingga pemilik menyatakan keputusan terkait. Persetujuan memperbaiki Stage 02 tidak menetapkan rancangan atau memberi persetujuan rilis.
+
+| ID | Keputusan | Usulan reviewer | Alternatif | Status | Keputusan pemilik dan tanggal |
 |---|---|---|---|---|---|
-| DEC-01 | Product Identity | Candice / CStack | Gunakan Candice (CStack) | Pending Review | [ ] Approved |
-| DEC-02 | Architecture Style | Monolithic vs Modular Policy-Driven | Modular Policy-Driven Core | Pending Review | [ ] Approved |
-| DEC-03 | Core Innovation Priority | EDC, PPCK, AEW, ABRC | Prioritaskan EDC & PPCK (P1) | Pending Review | [ ] Approved |
-| DEC-04 | Proceed to Implementation | Stop at Research vs Proceed | Proceed to Core Engine Development | Pending Review | [ ] Approved |
+| DEC-01 | Nama kerja | Candice, tunda CStack sebagai nama publik | Pilih alias berbeda setelah penelusuran | Pending Review | — |
+| DEC-02 | Arah arsitektur | Uji satu pemeriksa lokal dan skill tipis | Checklist saja jika setara | Pending Review | — |
+| DEC-03 | Prioritas inovasi | Uji perubahan syarat, pengecualian dan bukti per aturan saat handoff | Fokus ke dokumentasi keputusan bila masalah utama ada di konteks | Pending Review | — |
+| DEC-04 | Langkah berikut | Masuk **Stage 03 · Product Definition** | Perbaiki lagi temuan yang belum memadai | Pending Review | — |
+| DEC-05 | Cakupan host | Claude Code dan Codex | Satu host untuk uji awal, lintas host menyusul | Pending Review | — |
+| DEC-06 | Lisensi dan nama distribusi | Putuskan sebelum packaging setelah audit materi | MIT atau pilihan lain yang ditinjau kemudian | Deferred | — |
+
+[Dasar rekomendasi](04-product-recommendations.md) · [Agenda review](07-owner-review-checklist.md)

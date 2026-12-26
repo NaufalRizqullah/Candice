@@ -1,17 +1,12 @@
-# Kekuatan dan Kelemahan Framework Referensi
+# Kekuatan dan ketergantungan
 
-## 1. Garry Tan's GStack
-- **Kekuatan:** Sangat kuat dalam filosofi produk, penegakan kelengkapan (*Boil the ocean*), dan pencegahan asumsi keliru melalui `/office-hours`.
-- **Kelemahan:** Alur sprint yang linear dan kaku kurang cocok untuk eksplorasi cepat atau perbaikan bug kecil; overhead prompt yang cukup tinggi.
+Analisis berikut merupakan interpretasi desain dari [sumber terpilih](../03-source-registry.md). Biaya dan kelemahan perlu diuji.
 
-## 2. Lauren Tan's PStack
-- **Kekuatan:** Pendekatan *anti-slop* yang sangat disiplin, penekanan pada struktur data (*Foundational thinking*), dan pengelolaan prinsip yang bersih.
-- **Kelemahan:** Menolak perencanaan formal (*planning*), yang pada proyek skala besar dapat menyebabkan agen kehilangan arah atau salah mendesain arsitektur.
+| Referensi | Kekuatan yang relevan | Ketergantungan atau risiko pengujian |
+|---|---|---|
+| GStack | Asal bukti, validitas kondisi kerja, audit rencana | Exit yang dapat direproduksi belum menjawab apakah pemeriksaan menguji maksud terbaru. |
+| PStack | Permukaan nyata dan alur sesuai tugas | Akses ke sesi aplikasi, alat host dan jejak sebelumnya memengaruhi kelayakan. |
+| Matt | Tes perilaku, diagnosis dan handoff | Batas publik dan ekspektasi harus dipilih dengan tepat. |
+| Karpathy | Sintesis dan penelusuran keputusan | Perlu aturan rekonsiliasi dan perawatan sumber. |
 
-## 3. Matt Pocock's Skills
-- **Kekuatan:** Penerapan TDD vertikal yang sangat terstruktur (`/tdd`, `/implement`), fokus pada perilaku publik (*pre-agreed seams*), dan feedback loop yang ketat.
-- **Kelemahan:** Ketergantungan pada pemilihan seam yang tepat sering membingungkan pengguna jika tidak dipandu dengan baik (issue #607); pemisahan refactoring terkadang membuat kode menumpuk hutang teknis jika tidak direview secara disiplin.
-
-## 4. Andrej Karpathy's LLM Wiki Pattern
-- **Kekuatan:** Memecahkan masalah hilangnya pengetahuan antar sesi dengan wiki persisten yang dikompilasi secara inkremental.
-- **Kelemahan:** Membutuhkan housekeeping konstan oleh agen, yang dapat menambah latensi dan konsumsi token jika skema tidak dioptimalkan.
+Bandingkan masing-masing pada tugas yang sesuai. Jangan menganggap popularitas, panjang prompt atau jumlah skill sebagai ukuran kualitas.

@@ -1,28 +1,7 @@
-# Analisis Referensi: Garry Tan (GStack)
+# GStack · bagaimana bukti dipakai saat pengiriman
 
-## 1. Filosofi Engineering
-- **"Boil the Ocean":** Dalam era AI, biaya marjinal untuk mencapai kelengkapan (completeness) mendekati nol. AI harus meng-cover semua persyaratan, kasus tepi (edge cases), dan jalur kesalahan (error paths) tanpa jalan pintas.
-- **Evidence-Based Skills:** Setiap skill harus memiliki bukti (evidence) bahwa ia membantu atau setidaknya tidak merusak kualitas.
+[Office Hours](https://github.com/garrytan/gstack/blob/103a1b35dc627ba1efa5ddc74f572b9a2f7f9a9d/office-hours/SKILL.md#L1-L11) mengeksplorasi asumsi produk. Pada [versi awal](https://github.com/garrytan/gstack/blob/103a1b35dc627ba1efa5ddc74f572b9a2f7f9a9d/ETHOS.md#L34-L43) kelengkapan dibatasi ke lingkup yang layak. [Versi pembanding](https://github.com/garrytan/gstack/blob/5e799b65190b66681baa41d6810e049fb21b4ea0/ETHOS.md#L35-L58) mengubah istilah. Keduanya menyatakan filosofi. Tidak ada persentase coverage yang otomatis mengikuti semboyan.
 
-## 2. Prinsip Desain Utama
-- **Think → Plan → Build → Review → Test → Ship → Reflect:** Workflow linear yang disiplin.
-- **Selective Expansion:** Memperkuat scope saat ini sebelum mengekspansi.
-- **Hold Scope:** Menjaga agar tidak ada fitur yang melenceng dari rencana awal.
+[Ship](https://github.com/garrytan/gstack/blob/5e799b65190b66681baa41d6810e049fb21b4ea0/ship/SKILL.md#L65-L70) membedakan dampak yang mudah dibalik dan yang membutuhkan peninjauan. [Pencatat bukti](https://github.com/garrytan/gstack/blob/5e799b65190b66681baa41d6810e049fb21b4ea0/bin/gstack-evidence#L2-L66) mengikat perintah, hasil, konteks eksekusi dan keadaan kerja. [Verifikasi bundle](https://github.com/garrytan/gstack/blob/5e799b65190b66681baa41d6810e049fb21b4ea0/lib/evidence-bundle.ts#L210-L235) memeriksa ulang rekaman. [Checkpoint](https://github.com/garrytan/gstack/blob/103a1b35dc627ba1efa5ddc74f572b9a2f7f9a9d/checkpoint/SKILL.md#L463-L480) juga ada pada snapshot rujukan. Menggambarkannya hanya sebagai sprint linear mengabaikan mekanisme tersebut.
 
-## 3. Mekanisme Kunci
-- **/office-hours:** Memaksa asumsi keluar ke permukaan sebelum kode ditulis. Berfungsi sebagai mekanisme "push back".
-- **/gstack-ship:** Transformasi tugas menjadi tujuan yang dapat diverifikasi dengan eksekusi test-first.
-- **/review:** Fokus pada bug produksi dan regresi.
-
-## 4. Kekuatan (Strengths)
-- Sangat disiplin dalam menjaga scope.
-- Menekankan pada kelengkapan implementasi ("Boil the ocean").
-- Workflow yang jelas dan mudah dipahami manusia.
-
-## 5. Kelemahan (Weaknesses)
-- Bisa menjadi terlalu verbose (konsumsi token tinggi) jika tidak dikelola dengan baik.
-- Ketergantungan pada workflow linear mungkin menghambat kreativitas untuk tugas-tugas eksploratif kecil.
-
-## 6. Pelajaran untuk Candice
-- Konsep "Evidence-Based Skills" sangat penting untuk validasi fitur Candice.
-- Mekanisme "Push Back" (seperti `/office-hours`) harus diintegrasikan untuk mencegah agen melakukan implementasi prematur.
+**Pelajaran.** Pertahankan identitas dan asal bukti. Uji perubahan ekspektasi walau perintah dan kode tetap. Pembanding statis C001, C007–C011 dan C042 di [matriks](../evidence/claim-evidence-matrix.csv).

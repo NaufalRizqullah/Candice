@@ -1,27 +1,5 @@
-# Analisis Referensi: Andrej Karpathy (LLM Wiki)
+# Karpathy · memori yang memiliki sumber
 
-## 1. Filosofi Engineering
-- **Persistent Knowledge:** Berbeda dengan RAG tradisional yang membuang konteks setelah sesi berakhir, LLM Wiki membangun pengetahuan yang terakumulasi.
-- **Incremental Synthesis:** Pengetahuan baru diintegrasikan ke dalam struktur yang sudah ada, bukan sekadar ditambahkan.
+[LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f/ac46de1ad27f92b28ac95459c782c07f6b8c964a) adalah gagasan tentang pemisahan bahan mentah, sintesis yang diperbarui dan skema pemeliharaan. Ini pola yang dapat diadaptasi untuk konteks proyek. Waktu akses, ongkos perawatan dan akurasi pemulihan untuk Candice masih perlu diuji.
 
-## 2. Prinsip Desain Utama
-- **The Wiki as Codebase:** Wiki adalah artefak yang terus berkembang, dikelola oleh LLM tetapi dapat dibaca oleh manusia (misalnya menggunakan Obsidian).
-- **Compounded Artifact:** Cross-reference dan sintesis sudah dilakukan saat ingest, bukan saat query.
-
-## 3. Arsitektur
-- **Raw Sources:** Dokumen sumber yang tidak berubah (immutable).
-- **The Wiki:** File markdown yang dihasilkan dan dipelihara oleh LLM (summary, entity pages, concept pages).
-- **The Schema:** File instruksi (CLAUDE.md/AGENTS.md) yang mendefinisikan struktur dan workflow wiki.
-
-## 4. Kekuatan (Strengths)
-- Sangat efektif untuk proyek jangka panjang yang kompleks.
-- Mengurangi kebingungan agen tentang "apa yang sudah dilakukan" dan "mengapa keputusan tertentu diambil".
-- Memungkinkan sintesis informasi dari berbagai sumber secara mendalam.
-
-## 5. Kelemahan (Weaknesses)
-- Memerlukan "bookkeeping" yang konstan oleh agen, yang dapat mengonsumsi token jika tidak efisien.
-- Risiko redundansi informasi jika schema tidak ketat.
-
-## 6. Pelajaran untuk Candice
-- Candice memerlukan sistem **Project Knowledge Base** yang serupa untuk mendukung kontinuitas lintas sesi.
-- Schema instruksi harus mendefinisikan bagaimana pengetahuan "dikompilasi" agar efisien dalam jendela konteks.
+**Pelajaran.** Simpan alasan keputusan yang bertahan lebih lama daripada satu eksekusi. Tautkan ke sumber asli. Untuk pertanyaan seperti “apakah tes ini masih lulus”, minta bukti eksekusi terkini. Lihat [PPCK](../innovation/innovation-opportunities.md) dan [status lisensi](../governance/licensing-analysis.md).
