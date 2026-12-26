@@ -5,7 +5,8 @@
 - [x] Rekonsiliasi versi dan inventaris, pemeriksaan CSV dan sumber.
 - [x] Review pembanding, desain pemeriksaan, katalog awal dan protokol evaluasi.
 - [x] Studi kecil yang dapat diulang, revisi governance dan penyelarasan roadmap.
-- [ ] Keputusan pemilik atas rekomendasi Stage 02.
-- [ ] Stage 03 dan pekerjaan pengembangan berikutnya.
+- [x] Pemilik meminta kelanjutan ke Stage 03 melalui DEC-04.
+- [x] [Draf Stage 03](../product/README.md) tersedia.
+- [ ] Keputusan produk dan MVP di [status proyek](../PROJECT_STATE.md).
 
 [Audit ulang](review/RESEARCH_AUDIT.md) · [Register pemilik](08-owner-decision-register.md)

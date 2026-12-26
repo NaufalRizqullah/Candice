@@ -4,4 +4,4 @@ Mulai dari [ringkasan](00-executive-summary.md), [contoh masalah](innovation/sig
 
 Jalankan `python -B research/validation/check_research.py` dan `python -B research/validation/contrast_study.py` dari root. Periksa `git status` agar berkas lokal yang belum terlacak ikut dipertimbangkan. CSV inventaris menjadi sumber untuk tampilan Markdown. Indeks 311 jalur tersimpan di `review/reference-index.csv`.
 
-**Berikutnya.** Catat keputusan pemilik bila tersedia. Jika Stage 03 dipilih, definisikan pengguna, masalah, manfaat, batas MVP dan metrik. Kandidat pertama `candice-verify` masih usulan. Uji pembanding kuat dan checklist sebelum klaim diferensiasi. Implementasi, publikasi, lisensi dan nama final belum diputuskan.
+**Kelanjutan.** Pemilik memilih Stage 03. Gunakan [definisi produk](../product/README.md) dan [status proyek](../PROJECT_STATE.md) untuk melihat keputusan berikutnya. Kandidat pertama `candice-verify` masih usulan. Uji pembanding kuat dan checklist sebelum klaim diferensiasi. Implementasi, publikasi, lisensi dan nama final belum diputuskan.

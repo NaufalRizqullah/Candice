@@ -1,6 +1,6 @@
 # Candice · Riset dan validasi
 
-**26 Desember 2026 · Stage 02 sudah direvisi dan siap ditinjau pemilik.** Stage 03 adalah definisi produk. Belum ada skill Candice yang dirilis, hasil benchmark agen atau keputusan final merek dan lisensi.
+**26 Desember 2026 · Arsip riset Stage 02.** Pemilik telah meminta [definisi produk Stage 03](../product/README.md). Lihat [status proyek](../PROJECT_STATE.md) untuk keputusan terkini. Belum ada skill Candice yang dirilis, hasil benchmark agen atau keputusan final merek dan lisensi.
 
 > Saat aturan berubah, tunjukkan satu contoh yang hasilnya harus berubah, satu hal yang harus tetap benar, dan tes berikutnya untuk agen penerima.
 
