@@ -38,6 +38,7 @@ STAGE_09 = {
     CLAUDE / "SKILL.md": "f345906ae4313d6a9bc71ee1c5b49a142d073f30fa11761ee2f4bfa55aec9a37",
 }
 STAGE_09_EN = {
+    PRIVATE / "check.py": "bec6cbbd986beb5c8538c1899922e14300829fa9c3acfcc5bf03c373008a51fb",
     CODEX / "agents/openai.yaml": "0e59de5514a76bd2100e05fb4dbe7ae70956daaa5a6d6437a35b150c0a9b2944",
 }
 
@@ -308,7 +309,7 @@ def install(args):
     os.chdir(args.project)
     require(Path(".git").is_dir(), "Use --project PATH to select the root of a regular Git checkout.")
     local_file(PRIVATE)
-    project = dict(root=str(Path.cwd()), git=git, unittest={}, inputs=[])
+    project = dict(root=str(Path.cwd().resolve(strict=True)), git=git, unittest={}, inputs=[])
     changes = plan_assets(project, args.action)
     if args.action in ("doctor", "install"):
         core.tree_digest(project)

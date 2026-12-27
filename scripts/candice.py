@@ -263,7 +263,7 @@ def git(profile, *args):
     for key, value in os.environ.items():
         if key.startswith("GIT_CONFIG_KEY_") and value == "safe.directory":
             supplied = os.environ.get(key.replace("_KEY_", "_VALUE_"), "")
-            if Path(supplied) == root == Path.cwd():
+            if Path(supplied) == root == Path.cwd().resolve(strict=True):
                 trust = ["-c", f"safe.directory={root.as_posix()}"]
                 break
     return subprocess.run(
@@ -275,12 +275,13 @@ def git(profile, *args):
 
 
 def tree_digest(profile):
-    root = Path.cwd()
+    # On Windows the shell can use an 8.3 alias while Git reports the long path.
+    root = Path.cwd().resolve(strict=True)
     require(root == Path(profile["root"]) and Path(profile["git"]).is_absolute())
     safe_path(root / ".git")
     top, head, shallow = git(profile, "rev-parse", "--show-toplevel", "HEAD",
                              "--is-shallow-repository").decode().splitlines()
-    require(Path(top) == root and shallow == "false")
+    require(shallow == "false" and Path(top).is_absolute() and Path(top).resolve(strict=True) == root)
     index = git(profile, "ls-files", "--stage", "-v", "-z")
     names = set(git(profile, "ls-files", "--others", "--exclude-standard", "-z").split(b"\0")[:-1])
     for row in index.split(b"\0")[:-1]:

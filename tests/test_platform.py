@@ -32,6 +32,24 @@ class PlatformTests(unittest.TestCase):
         start = demo.call(self.root, "codex")
         return demo.call(self.root, "codex", start["basis"], save)
 
+    def test_checkout_alias_across_sessions(self):
+        canonical = self.root.resolve(strict=True)
+        if sys.platform == "win32":
+            import ctypes
+            buf = ctypes.create_unicode_buffer(32768)
+            length = ctypes.windll.kernel32.GetShortPathNameW(str(canonical), buf, len(buf))
+            self.assertTrue(0 < length < len(buf))
+            alias = Path(buf.value)
+        else:
+            alias = self.root.parent / "alias"
+            alias.symlink_to(canonical, target_is_directory=True)
+        self.setup_cli(*demo.R1, target=alias)
+        self.assertEqual(str(canonical), json.loads(self.profile.read_bytes())["root"])
+        start = demo.call(canonical, "codex")
+        result = demo.call(alias, "claude-code", start["basis"], True)
+        self.assertEqual(("Verified", "saved"), (result["status"], result["save"]))
+        self.assertIn("OK", self.setup_cli("doctor", target=canonical))
+
     def test_one_command_from_outside_and_same_body(self):
         self.assertIn("$candice-verify verify ONG-17", self.setup_cli(*demo.R1))
         body = (self.codex / "SKILL.md").read_text(encoding="utf8")
