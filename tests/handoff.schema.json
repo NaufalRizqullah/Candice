@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Candice ticket history v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "worktree", "contracts", "runs"],
+  "properties": {
+    "format": {
+      "const": 1
+    },
+    "worktree": { "$ref": "#/$defs/id" },
+    "contracts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": { "$ref": "#/$defs/contract" }
+    },
+    "runs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": { "$ref": "#/$defs/run" }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*$"
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 180,
+      "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "digest": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task", "revision", "source", "scope", "criteria"],
+      "properties": {
+        "task": { "$ref": "#/$defs/id" },
+        "revision": { "$ref": "#/$defs/revision" },
+        "source": { "$ref": "#/$defs/id" },
+        "scope": { "$ref": "#/$defs/text" },
+        "criteria": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": { "$ref": "#/$defs/criterion" }
+        }
+      }
+    },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "rule", "cases"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": {
+          "enum": ["new", "changed", "kept", "revoked"]
+        },
+        "rule": { "$ref": "#/$defs/text" },
+        "cases": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 64,
+          "items": { "$ref": "#/$defs/case" }
+        }
+      },
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "revoked"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "cases": {
+            "maxItems": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "cases": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "input", "prior", "expected"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "input": { "$ref": "#/$defs/text" },
+        "prior": {
+          "anyOf": [
+            { "$ref": "#/$defs/id" },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected": { "$ref": "#/$defs/id" }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contract", "tree", "profile", "environment"],
+      "properties": {
+        "contract": { "$ref": "#/$defs/digest" },
+        "tree": { "$ref": "#/$defs/digest" },
+        "profile": { "$ref": "#/$defs/digest" },
+        "environment": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "host", "revision", "at", "before", "after", "results", "status", "next_case"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "host": {
+          "enum": ["claude-code", "codex"]
+        },
+        "revision": { "$ref": "#/$defs/revision" },
+        "at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "before": { "$ref": "#/$defs/snapshot" },
+        "after": { "$ref": "#/$defs/snapshot" },
+        "results": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": { "$ref": "#/$defs/result" }
+        },
+        "status": {
+          "enum": ["Verified", "Failed", "Blocked", "Partial"]
+        },
+        "next_case": {
+          "anyOf": [
+            { "$ref": "#/$defs/id" },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "issue": {
+      "enum": ["missing", "skipped", "flaky", "invalid_output", "weakened", "input_changed", "manual_pending", "denied", "tool_error", "timeout", "conflict", "unavailable"]
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "exit", "actual", "issues"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "exit": {
+          "type": ["integer", "null"]
+        },
+        "actual": {
+          "anyOf": [
+            { "$ref": "#/$defs/id" },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "issues": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 12,
+          "items": { "$ref": "#/$defs/issue" },
+          "uniqueItems": true
+        }
+      },
+      "if": {
+        "properties": {
+          "issues": {
+            "maxItems": 0
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "exit": {
+            "const": 0
+          },
+          "actual": { "$ref": "#/$defs/id" }
+        }
+      },
+      "else": {
+        "properties": {
+          "actual": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  }
+}

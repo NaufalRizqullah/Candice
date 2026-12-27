@@ -1,5 +1,0 @@
-# Matt Pocock · antarmuka yang bisa diuji
-
-[TDD](https://github.com/mattpocock/skills/blob/6654f6b60cd9d5be8b54c6fafe44346dabeb3b76/skills/engineering/tdd/SKILL.md#L14-L38) membangun satu irisan perilaku pada satu waktu. [Implementasi](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/implement/SKILL.md#L7-L17) memakai spesifikasi dan cek bertahap. [Review](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/code-review/SKILL.md#L1-L11) memisahkan standar dan tujuan. [Handoff](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/productivity/handoff/SKILL.md#L8-L18) mencantumkan waktu dan mendorong pemeriksaan ulang kondisi yang berubah.
-
-**Pelajaran.** Kaitkan setiap ekspektasi dengan batas observasinya. Periksa bahwa tes mampu gagal untuk sebab yang dimaksud. Uji biaya dan manfaat saat tiket ambigu. Kebijakan commit Candice ditentukan oleh izin pengguna. C003, C016, C017 dan C043 di [matriks](../evidence/claim-evidence-matrix.csv).

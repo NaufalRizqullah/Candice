@@ -1,0 +1,40 @@
+# Local state, builds and backups
+.candice/
+.agents/
+.codex/
+.claude/
+*.[zZ][iI][pP]
+*.sha256
+*.log
+.env
+.env.*
+*.local
+*.pem
+*.key
+*.p12
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Retired development material restored from the pre-09 archive
+/benchmark/
+/mvp/
+/poc/
+/product/
+/research/
+/review/
+/specs/
+/PROJECT_STATE.md
+/SKILL_RELEASE.md
+
+# Python
+.venv/
+venv/
+.coverage
+htmlcov/
+dist/
+build/
+__pycache__/
+.pytest_cache/
+*.py[cod]

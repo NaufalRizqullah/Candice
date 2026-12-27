@@ -1,0 +1,17 @@
+# Changelog
+
+## 0.1.0
+
+Initial release of Candice Verify, a project-local skill for Codex and Claude Code.
+
+- Register a ticket with existing unittest or pytest tests. Mark the tests that prove a change and the controls that must keep passing.
+- Review related tests left out of the selection. Incomplete evidence produces `Partial` even when every selected test passes.
+- Read, verify, and resume a ticket in the same checkout. Saved runs include the revision, host, result, and next case.
+- Install or update both adapters with one Python command. Check the installation with `doctor` and the package version with `--version`.
+- Build the portable ZIP and SHA-256 checksum with `python -I -B pack.py`.
+
+### Compatibility
+
+Requires Python 3.11 or newer and a regular Git checkout with a commit. Projects using pytest must provide it in the selected interpreter. Test selection is limited to 32 selectors per ticket. Profiles and saved runs stay local to a checkout.
+
+For installations from before 0.1.0, run `install` from the new package, then `doctor`. Review any customized adapter files before upgrading. See the [setup guide](README.md#quick-start) for instructions.

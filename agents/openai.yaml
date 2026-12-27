@@ -1,0 +1,10 @@
+interface:
+  display_name: "Candice Verify"
+  icon_small: "./assets/candice.svg"
+  icon_large: "./assets/candice.png"
+  brand_color: "#117568"
+  short_description: "Verify a change or resume a ticket from saved test results"
+  default_prompt: "$candice-verify read the active ticket and show the next check without running tests."
+
+policy:
+  allow_implicit_invocation: false

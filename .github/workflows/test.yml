@@ -1,0 +1,42 @@
+name: Test Candice Verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.11"
+          - os: windows-latest
+            python: "3.13"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Reject tracked local files and archives
+        shell: bash
+        run: |
+          ignored=$(git ls-files --cached --ignored --exclude-per-directory=.gitignore)
+          if [[ -n "$ignored" ]]; then
+            echo "Tracked paths match the project ignore rules."
+            printf '%s\n' "$ignored"
+            exit 1
+          fi
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install test dependencies
+        run: python -m pip install "pytest>=8,<10" "jsonschema>=4,<5"
+      - name: Run the test suite
+        run: python -B -m unittest discover -s tests -v
+      - name: Build the release package
+        run: python -I -B pack.py
