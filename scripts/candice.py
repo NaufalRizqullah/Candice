@@ -442,7 +442,7 @@ def measure(profile, cid, seconds):
             argv.extend([test["path"], test["class"] or "", test["method"]])
             env = {**ENV, "PATH": os.pathsep.join([str(Path(sys.executable).parent),
                                                     str(Path(profile["git"]).parent)])}
-        with subprocess.Popen(argv,
+        with subprocess.Popen(argv, cwd=profile["root"],
                               stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                               stderr=subprocess.PIPE, env=env, shell=False) as process:
             readers = [threading.Thread(target=drain, args=(k, getattr(process, k)))

@@ -1,4 +1,5 @@
 """Public CLI checks for project installation and independent host sessions."""
+import importlib.util
 import json
 from pathlib import Path
 import subprocess
@@ -43,7 +44,11 @@ class PlatformTests(unittest.TestCase):
         else:
             alias = self.root.parent / "alias"
             alias.symlink_to(canonical, target_is_directory=True)
-        self.setup_cli(*demo.R1, target=alias)
+        args = list(demo.R1)
+        if importlib.util.find_spec("pytest"):
+            (canonical / "test_price.py").write_text("def test_price():\n    assert 1 + 1 == 2\n")
+            args.extend(["--keep", "test_price"])
+        self.setup_cli(*args, target=alias)
         self.assertEqual(str(canonical), json.loads(self.profile.read_bytes())["root"])
         start = demo.call(canonical, "codex")
         result = demo.call(alias, "claude-code", start["basis"], True)
