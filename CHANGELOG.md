@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Prepared a manual PyPI release workflow using Trusted Publishing. It defaults to a preview and tests installation by package name with uvx and pipx.
 - Added a native Python CLI with local wheel and source builds, uvx and pipx support, and project interpreter selection. It shares existing GitHub and Skills CLI tickets and handoffs.
 - Added project-local installation with `npx skills add` for Codex and Claude Code. The Python installer recognizes shared and copied skill folders, preserves ticket history and excludes bundled tests from project discovery.
 - Documented direct GitHub installation on Windows, macOS and Linux. The optional shell shortcut is now `candice_setup` to avoid shadowing the native `candice` command.

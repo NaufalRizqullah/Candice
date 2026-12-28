@@ -29,15 +29,15 @@ Register a Python code change, select the tests that prove it and keep the tests
 
 ## Quick start
 
-Install the CLI with `pipx install candice-verify` or use `uvx candice-verify` in place of `candice`. Run these commands from a trusted Git project with an initial commit, Python 3.11 or newer and existing unittest or pytest tests.
+Run `uvx candice-verify --help` on demand or install both CLI commands with `pipx install candice-verify`. Use a trusted Git project with an initial commit, Python 3.11 or newer and existing unittest or pytest tests.
 
 ```sh
 candice init APP-42
 candice verify APP-42 --host codex --save
-candice read APP-42
+candice resume APP-42 --host claude-code --save
 ```
 
-The CLI includes both skills and the local verifier. Use your project's `.venv` or pass `--python PATH` to select the environment with your test dependencies. Verification executes project tests. Only the selected tests contribute to the result.
+The CLI includes both skills and the local verifier. Use your project's `.venv` or pass `--python PATH` to select the environment with your test dependencies. Verification executes project tests. Only the selected tests contribute to the result. Use `candice read APP-42` to inspect saved evidence without running tests. A read normally exits with code 3 because the current state is unmeasured.
 
 [Installation, test selection and session handoff](https://github.com/NaufalRizqullah/Candice#native-python-cli) · [MIT license](https://github.com/NaufalRizqullah/Candice/blob/main/LICENSE)
 """

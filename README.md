@@ -118,28 +118,44 @@ Node.js and npm are only needed for the [Skills CLI](https://github.com/vercel-l
 
 ## Native Python CLI
 
-**Local preview.** This checkout builds the `candice-verify` Python package. It has not been published to PyPI. The CLI works without Node.js, a model account or a network connection after installation. Use a trusted Git project with at least one commit and Python 3.11 or newer.
+Candice runs on Python 3.11+ and Git. It includes the verifier and both project skills. It works without Node.js or a model account. Run it in a trusted Git checkout with at least one commit.
 
-### Run once with uvx
+### Install by name from PyPI
 
-From a source checkout of Candice, try the CLI without installing it permanently. Replace `/path/to/project` with the target Git root. On Windows, paths such as `"C:/dev/my project"` work.
+**Pending first release.** Use the [GitHub commands](#install-the-cli-from-github) until the official `candice-verify` package is published. The following commands are for use **after** that release. Choose one method on Windows, macOS or Linux.
+
+Run on demand with [uv](https://docs.astral.sh/uv/getting-started/installation/). Use `uvx candice-verify` wherever the examples use `candice`.
 
 ```sh
-uvx --from . candice-verify --version
-uvx --from . candice-verify -C "/path/to/project" init APP-42
-uvx --from . candice-verify -C "/path/to/project" verify APP-42
+uvx candice-verify --version
+uvx candice-verify init APP-42
+uvx candice-verify verify APP-42
 ```
 
-You can also point `--from` to the [built wheel](#build-the-python-package) or an absolute path to this checkout. Use `uvx --from "/path/to/Candice" candice-verify doctor APP-42` from the target project.
-
-### Install once with pipx
-
-Run the first command in the Candice source checkout. You can substitute the path to a local wheel for `.`. The installation provides both `candice` and `candice-verify`.
+For a persistent installation, [pipx](https://pipx.pypa.io/stable/installation/) provides both `candice` and `candice-verify`.
 
 ```sh
-pipx install .
+pipx install candice-verify
 candice --version
 ```
+
+If your terminal cannot find `candice`, run `pipx ensurepath` and reopen the terminal. To switch an existing pipx installation from GitHub to PyPI after release, run `pipx uninstall candice-verify` and then `pipx install candice-verify`. Project tickets and history stay in the checkout.
+
+### Install the CLI from GitHub
+
+These commands work today. Choose one.
+
+```sh
+uvx --from git+https://github.com/NaufalRizqullah/Candice.git candice-verify --version
+```
+
+```sh
+pipx install git+https://github.com/NaufalRizqullah/Candice.git
+```
+
+From a local Candice source checkout, use `pipx install .` or `uvx --from . candice-verify -C "/path/to/project" doctor APP-42`. You can also use a [built wheel](#build-the-python-package) in place of `.`. Quote paths with spaces, such as `"C:/dev/my project"`.
+
+### Verify a ticket
 
 From the target project, register a **new** ticket once. Skip `init` if you already registered it through GitHub, Skills CLI or uvx.
 
@@ -157,8 +173,6 @@ candice resume APP-42 --host claude-code --save
 - **Existing projects.** All installation methods share the same profiles, checker, adapters and handoff history. After `npx skills add`, use `candice install` for an existing checkout or `candice init ID` for a new ticket. An older shell function named `candice` can shadow the executable. Use `candice-verify` or open a fresh terminal.
 - **Automation.** Use `candice verify APP-42 --revision 1 --json` for compact JSON or `candice read APP-42 --json` for inspection without running tests. A successful read normally exits with `3` because the current state is unmeasured. See [exit codes](#run-the-checker-directly).
 - **Removal.** `pipx uninstall candice-verify` removes the CLI from pipx. It leaves project-local tickets, adapters and saved evidence intact.
-
-Once a PyPI release is available, the intended shortcuts are `uvx candice-verify --help` and `pipx install candice-verify`. Use the local commands above until then.
 
 ## Replay a real regression
 
@@ -417,16 +431,20 @@ The build reads `VERSION` and writes a versioned ZIP and its SHA-256 file to `.c
 
 ### Build the Python package
 
-In a development environment with Python 3.11+, build the source distribution and wheel from the repository root. This creates local artifacts only.
+In a Python 3.11+ development environment, start with a clean `dist/` directory. Build from the repository root and test installation by name without uploading anything.
 
 ```sh
-python -m pip install build twine
+python -m pip install build twine uv pipx
 python -m build
 python -m twine check --strict "dist/*"
-uvx --from ./dist/candice_verify-0.1.0-py3-none-any.whl candice-verify --version
+python -IB tests/check_distribution.py
 ```
 
+The check prepares pipx in a temporary directory, then directs both tools to a local package index containing only the new wheel and source archive. It checks `uvx candice-verify`, `pipx install candice-verify` and both installed commands. Tool setup may require internet access.
+
 The package reads its version from `VERSION`. It ships the same setup, checker, test runners, skill template and host assets used by the other installers. The Python CLI has no third-party runtime dependencies. The source distribution and wheel in `dist/` are separate from the GitHub skill ZIP.
+
+Maintainers can follow the [PyPI release guide](.github/PYPI.md) to configure Trusted Publishing, preview the packages and authorize a release. Pushes, tags and GitHub releases never trigger a PyPI upload.
 
 ## License
 
