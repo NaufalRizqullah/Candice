@@ -6,7 +6,39 @@
 
 Suppose a checkout change makes standard shipping free at exactly $100. You also need to keep charging for express delivery. Register a test for the new threshold and a control for express delivery. If the next session fixes the threshold but breaks express delivery, Candice checks both and reports the regression.
 
-[Quick start](#quick-start) · [Example ticket](#example-ticket) · [Session handoff](#session-handoff) · [Results](#reading-results) · [CLI](#command-line-reference) · [Troubleshooting](#troubleshooting)
+[One-command setup](#one-command-setup) · [Click demo](#replay-a-real-regression) · [Example ticket](#example-ticket) · [Session handoff](#session-handoff) · [Results](#reading-results) · [CLI](#command-line-reference)
+
+## One-command setup
+
+From the root of a **trusted Python project**, run the standalone `install.py` from this source checkout. Use Python 3.11+ and a regular Git checkout with at least one commit. Replace the script path and ticket ID.
+
+```sh
+python -I -B "/path/to/Candice/install.py" init APP-42
+```
+
+This installs both project-local skills and registers the tests Candice discovers. It runs no tests. Check the printed list before starting a new session. For a large suite, select tests explicitly as in the [example ticket](#example-ticket). When you register a ticket with `--change`, describe the expected behavior with `--scope`. To install the skills without registering a ticket, omit `init APP-42`.
+
+The standalone script downloads the [v0.1.0 release ZIP](https://github.com/NaufalRizqullah/Candice/releases/tag/v0.1.0), checks its pinned SHA-256, and runs setup from a temporary folder. It needs only Python and Git. For offline use, keep the original `candice-verify-v0.1.0.zip` beside `install.py`. The script checks the local file first and stops if it differs. Already extracted the release? Use the [package commands](#quick-start) below.
+
+In a new **Codex** chat, enter `$candice-verify verify APP-42 and save`. In **Claude Code**, enter `/candice-verify read APP-42` in the same checkout to recover that run. Either host can go first.
+
+## Replay a real regression
+
+An older version of Click shortened “Weigh apples vs. pears.” to “Weigh apples vs.” See what happens when a previously passing ticket encounters that old implementation again.
+
+From the Candice **source checkout**, run the following command with pytest installed. The demo fetches a pinned Click revision from GitHub, runs two upstream tests in a temporary checkout, and removes the checkout on exit.
+
+```sh
+python -I -B examples/click_handoff.py
+```
+
+| Step | Session | Short help | Filename formatting | Saved result |
+|---|---|---|---|---|
+| Save the fixed baseline | Codex | Pass | Pass | Verified |
+| Bring back the old code | Claude Code | Fail | Pass | Failed |
+| Restore the fix | Codex | Pass | Pass | Verified |
+
+Add `--reverse` to start in Claude Code. This is a replay through the CLI with host labels. No model account is needed. For a hands-on walkthrough in your own sessions, see `examples/README.md` in the source checkout.
 
 ## How it works
 
@@ -27,7 +59,7 @@ Use it for a focused fix, a change in requirements, or a handoff between session
 
 ### 2. Install and register a ticket
 
-Use the source repository or download `candice-verify-v0.1.0.zip` from the repository's **Releases** page. Extract the package outside your project and open the `candice-verify` folder. For a source checkout, open its root. The commands below run from the folder containing `scripts/setup.py`.
+Use the source repository or download `candice-verify-v0.1.0.zip` from [Releases](https://github.com/NaufalRizqullah/Candice/releases/tag/v0.1.0). Extract the package outside your project and open the `candice-verify` folder. For a source checkout, open its root. The commands below run from the folder containing `scripts/setup.py`. You can also use the standalone installer above in place of `scripts/setup.py` for `init`, `revise`, `doctor`, and `install`.
 
 To check a download, compare its SHA-256 digest with the adjacent `.zip.sha256` file before extracting. Use `Get-FileHash .\candice-verify-v0.1.0.zip -Algorithm SHA256` in PowerShell, `shasum -a 256 candice-verify-v0.1.0.zip` on macOS, or `sha256sum -c candice-verify-v0.1.0.zip.sha256` on Linux. Check the extracted version with `python -I -B scripts/setup.py --version`.
 

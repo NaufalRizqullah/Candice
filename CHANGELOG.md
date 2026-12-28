@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added a standalone installer for the published v0.1.0 package. It checks the ZIP digest before running setup and accepts a local copy for offline use.
+- Added a reproducible Click regression demo and a manual two-way handoff guide for Codex and Claude Code.
+
 ## 0.1.0
 
 Initial release of Candice Verify, a project-local skill for Codex and Claude Code.

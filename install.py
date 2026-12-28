@@ -1,0 +1,67 @@
+"""Install Candice Verify in a trusted Git project with Python 3.11+.
+
+Run from the target project: python -I -B /path/to/install.py [init TICKET ...]
+No arguments install both adapters. Other commands go to the release setup CLI.
+For offline use, put the unmodified release ZIP next to this file.
+"""
+import hashlib
+from http.client import HTTPException
+import io
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from urllib.request import urlopen
+import zipfile
+
+VERSION = "0.1.0"
+ARCHIVE = f"candice-verify-v{VERSION}.zip"
+URL = f"https://github.com/NaufalRizqullah/Candice/releases/download/v{VERSION}/{ARCHIVE}"
+SHA256 = "252b051ab5d46343651e9d4b07374696968f1bcac20bbf8f9b58424a53942a48"
+LIMIT = 2 * 1024 * 1024
+
+
+def package():
+    local = Path(__file__).resolve().with_name(ARCHIVE)
+    if local.is_file():
+        stream = local.open("rb")
+    else:
+        print(f"Downloading {ARCHIVE} from GitHub...", flush=True)
+        stream = urlopen(URL, timeout=30)
+    with stream:
+        data = stream.read(LIMIT + 1)
+    if hashlib.sha256(data).hexdigest() != SHA256:
+        raise ValueError(f"SHA-256 mismatch for {ARCHIVE}. Check the download or adjacent ZIP.")
+    return data
+
+
+def main(args):
+    if sys.version_info < (3, 11):
+        raise ValueError("Use Python 3.11 or newer.")
+    if args == ["--version"]:
+        print(f"Candice Verify {VERSION}")
+        return 0
+    if args in (["-h"], ["--help"]):
+        print(__doc__)
+        print("Commands: install, init ID, revise ID, doctor [ID]. Use init --help for test options.")
+        print(f"Release: {URL}\nSHA-256: {SHA256}")
+        return 0
+    # A project path alone implies install. Keep explicit commands in either order.
+    target_only = ((len(args) == 2 and args[0] in ("-C", "--project")) or
+                   (len(args) == 1 and args[0].startswith(("--project=", "-C"))))
+    if not args or target_only:
+        args = ["install", *args]
+    data = package()
+    print(f"Verified {ARCHIVE} (SHA-256).", flush=True)
+    with tempfile.TemporaryDirectory(prefix="candice-install-") as folder:
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            archive.extractall(folder)
+        setup = Path(folder) / "candice-verify/scripts/setup.py"
+        return subprocess.run([sys.executable, "-I", "-B", str(setup), *args]).returncode
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except (OSError, HTTPException, ValueError, zipfile.BadZipFile) as exc:
+        sys.exit(f"Installation stopped. {exc}")
