@@ -1,0 +1,86 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "candice-verify"
+dynamic = ["version"]
+description = "Verify Python changes and hand off test results between Codex and Claude Code."
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Candice contributors" }]
+keywords = ["codex", "claude-code", "pytest", "unittest", "regression-testing"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.readme]
+content-type = "text/markdown"
+text = """
+# Candice Verify
+
+Register a Python code change, select the tests that prove it and keep the tests that protect existing behavior. Resume the same ticket in Codex or Claude Code using saved results in the same Git checkout.
+
+## Quick start
+
+Install the CLI with `pipx install candice-verify` or use `uvx candice-verify` in place of `candice`. Run these commands from a trusted Git project with an initial commit, Python 3.11 or newer and existing unittest or pytest tests.
+
+```sh
+candice init APP-42
+candice verify APP-42 --host codex --save
+candice read APP-42
+```
+
+The CLI includes both skills and the local verifier. Use your project's `.venv` or pass `--python PATH` to select the environment with your test dependencies. Verification executes project tests. Only the selected tests contribute to the result.
+
+[Installation, test selection and session handoff](https://github.com/NaufalRizqullah/Candice#native-python-cli) · [MIT license](https://github.com/NaufalRizqullah/Candice/blob/main/LICENSE)
+"""
+
+[project.urls]
+Homepage = "https://github.com/NaufalRizqullah/Candice"
+Documentation = "https://github.com/NaufalRizqullah/Candice#native-python-cli"
+Issues = "https://github.com/NaufalRizqullah/Candice/issues"
+
+[project.scripts]
+candice = "candice_verify.__main__:main"
+candice-verify = "candice_verify.__main__:main"
+
+[tool.hatch.version]
+path = "VERSION"
+pattern = '^(?P<version>\d+\.\d+\.\d+)$'
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/candice_verify/*.py",
+    "/scripts/*.py",
+    "/agents/openai.yaml",
+    "/assets/candice.svg",
+    "/assets/candice.png",
+    "/SKILL.md",
+    "/LICENSE",
+    "/VERSION",
+    "/README.md",
+    "/pyproject.toml",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["candice_verify"]
+
+# Keep the release setup's relative paths, without installing top-level modules.
+[tool.hatch.build.targets.wheel.force-include]
+"scripts/setup.py" = "candice_verify/scripts/setup.py"
+"scripts/candice.py" = "candice_verify/scripts/candice.py"
+"scripts/probe.py" = "candice_verify/scripts/probe.py"
+"scripts/pytest_probe.py" = "candice_verify/scripts/pytest_probe.py"
+"agents/openai.yaml" = "candice_verify/agents/openai.yaml"
+"assets/candice.svg" = "candice_verify/assets/candice.svg"
+"assets/candice.png" = "candice_verify/assets/candice.png"
+"SKILL.md" = "candice_verify/SKILL.md"
+"LICENSE" = "candice_verify/LICENSE"
+"VERSION" = "candice_verify/VERSION"

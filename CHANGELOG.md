@@ -2,9 +2,9 @@
 
 ## Unreleased
 
+- Added a native Python CLI with local wheel and source builds, uvx and pipx support, and project interpreter selection. It shares existing GitHub and Skills CLI tickets and handoffs.
 - Added project-local installation with `npx skills add` for Codex and Claude Code. The Python installer recognizes shared and copied skill folders, preserves ticket history and excludes bundled tests from project discovery.
-
-- Documented direct GitHub installation on Windows, macOS and Linux, plus an optional `candice` shortcut for the current terminal.
+- Documented direct GitHub installation on Windows, macOS and Linux. The optional shell shortcut is now `candice_setup` to avoid shadowing the native `candice` command.
 - Piped installs fetch the pinned release even if the target project contains a ZIP with the same name. A saved installer still supports an adjacent offline ZIP.
 - Added a standalone installer for the published v0.1.0 package. It checks the ZIP digest before running setup and accepts a local copy for offline use.
 - Added a reproducible Click regression demo and a manual two-way handoff guide for Codex and Claude Code.
