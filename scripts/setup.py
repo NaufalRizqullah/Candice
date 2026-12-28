@@ -71,6 +71,9 @@ def discover(profile):
     tests = {}
     for raw in sorted(set(paths.split(b"\0")[:-1])):
         path = Path(raw.decode())
+        # A first Skills CLI init runs before the local Git excludes exist.
+        if path.is_relative_to(CODEX) or path.is_relative_to(CLAUDE):
+            continue
         if not (path.match("test*.py") or path.match("*_test.py")) or not path.exists():
             continue
         local_file(path)
@@ -197,7 +200,10 @@ def enroll(profile, args):
 
 def assets():
     template = HERE.parent
-    body = (template / "SKILL.md").read_text(encoding="utf-8")
+    # The standalone adapters retain the v0.1.0 format. Skills CLI shares one
+    # host-neutral template and ships its own setup instructions.
+    body = (template / "SKILL.md").read_text(encoding="utf-8").split("\n## Skills CLI\n")[0]
+    body = body.replace("disable-model-invocation: true\n", "").replace("--host HOST", "--host codex")
     return {
         PRIVATE / "LICENSE": (template / "LICENSE").read_bytes(),
         PRIVATE / "check.py": Path(core.__file__).read_bytes(),
@@ -215,11 +221,58 @@ def assets():
     }
 
 
+def managed_skills():
+    """Recognize Skills CLI copies and its one supported Claude -> Codex link."""
+    managed = set()
+    for folder in (CODEX, CLAUDE):
+        local_file(folder.parent)
+        if folder == CLAUDE and folder.is_dir() and folder.resolve() != Path.cwd().resolve() / folder:
+            require(CODEX in managed and folder.resolve(strict=True) == CODEX.resolve(strict=True),
+                    "Unexpected Claude skill link. Check the Skills CLI installation.")
+            managed.add(folder)
+            continue
+        setup = folder / "scripts/setup.py"
+        local_file(setup)
+        if not setup.is_file():
+            continue
+        for name in ("SKILL.md", "agents/openai.yaml", "assets/candice.svg", "assets/candice.png",
+                     "scripts/setup.py", "scripts/candice.py",
+                     "scripts/probe.py", "scripts/pytest_probe.py", "VERSION", "LICENSE"):
+            path = folder / name
+            local_file(path)
+            require(path.is_file() and core.file_hash(path) == core.file_hash(HERE.parent / name),
+                    f"Different or incomplete Skills CLI package at {path}. Review it before updating.")
+        managed.add(folder)
+    return managed
+
+
+def exclude_skills(managed, action):
+    # The CLI copies this repository's tests and may link the Claude directory.
+    # Keep these exact project-local paths out of Git discovery and snapshots.
+    if not managed:
+        return
+    exclude = Path(".git/info/exclude")
+    local_file(exclude)
+    original = core.read_bytes(exclude) if exclude.exists() else b""
+    rules = [b"/" + path.as_posix().encode() for path in sorted(managed)]
+    missing = [rule for rule in rules if rule not in original.splitlines()]
+    if missing:
+        require(action in ("install", "init"), "Run install to finish the Skills CLI setup.")
+        exclude.parent.mkdir(exist_ok=True)
+        with exclude.open("ab") as stream:
+            if original and not original.endswith(b"\n"):
+                stream.write(b"\n")
+            stream.write(b"\n".join(missing) + b"\n")
+
+
 def plan_assets(project, action):
     require(not core.git(project, "ls-files", "--", str(LOCAL), str(CODEX), str(CLAUDE)),
             "Git already tracks files in a local Candice directory. Review them before installing.")
+    managed = managed_skills()
     changes = {}
     for path, data in assets().items():
+        if any(path.is_relative_to(folder) for folder in managed):
+            continue
         local_file(path)
         if path.exists():
             current = core.read_bytes(path)
@@ -230,7 +283,7 @@ def plan_assets(project, action):
             require(action == "install", f"Found a Stage {version} file at {path}. Run install to upgrade.")
         require(action != "doctor", f"Missing {path}. Run install to restore it.")
         changes[path] = data
-    return changes
+    return changes, managed
 
 
 def replace_file(path, data):
@@ -310,8 +363,9 @@ def install(args):
     require(Path(".git").is_dir(), "Use --project PATH to select the root of a regular Git checkout.")
     local_file(PRIVATE)
     project = dict(root=str(Path.cwd().resolve(strict=True)), git=git, unittest={}, inputs=[])
-    changes = plan_assets(project, args.action)
+    changes, managed = plan_assets(project, args.action)
     if args.action in ("doctor", "install"):
+        exclude_skills(managed, args.action)
         core.tree_digest(project)
         print(f"Candice Verify {VERSION} | {Path.cwd()} | Python {sys.version.split()[0]} | "
               f"{core.git(project, '--version').decode().strip()}")
@@ -335,6 +389,7 @@ def install(args):
         profile = load_profile(project, config)
     before = core.digest(profile)
     contract = enroll(profile, args)
+    exclude_skills(managed, args.action)
     core.tree_digest(profile)
     data = (json.dumps(profile, ensure_ascii=False, indent=2) + "\n").encode()
     require(len(data) <= core.LIMIT, "The ticket profile exceeds the size limit.")

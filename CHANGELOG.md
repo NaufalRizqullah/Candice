@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added project-local installation with `npx skills add` for Codex and Claude Code. The Python installer recognizes shared and copied skill folders, preserves ticket history and excludes bundled tests from project discovery.
+
 - Documented direct GitHub installation on Windows, macOS and Linux, plus an optional `candice` shortcut for the current terminal.
 - Piped installs fetch the pinned release even if the target project contains a ZIP with the same name. A saved installer still supports an adjacent offline ZIP.
 - Added a standalone installer for the published v0.1.0 package. It checks the ZIP digest before running setup and accepts a local copy for offline use.

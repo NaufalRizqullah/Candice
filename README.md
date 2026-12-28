@@ -4,7 +4,7 @@
 
 **Pick up a code change in a new session and check that it still works.** Candice Verify is a project-local skill for Codex and Claude Code. It connects a ticket ID to a requirement, a set of Python tests, and a history of verification runs.
 
-[Install from GitHub](#one-command-setup) · [Click demo](#replay-a-real-regression) · [Example ticket](#example-ticket) · [Session handoff](#session-handoff) · [Results](#reading-results) · [CLI](#command-line-reference)
+[Install from GitHub](#one-command-setup) · [Install with npx](#install-with-npx-skills) · [Click demo](#replay-a-real-regression) · [Example ticket](#example-ticket) · [Session handoff](#session-handoff) · [Results](#reading-results) · [CLI](#command-line-reference)
 
 ## One-command setup
 
@@ -75,9 +75,9 @@ Use a new ID for `init`. Use `doctor` for an existing ticket.
 <details>
 <summary><strong>Review the installer, pin a revision or install offline</strong></summary>
 
-The commands above execute [install.py from main](https://github.com/NaufalRizqullah/Candice/blob/main/install.py). The installer checks the [v0.1.0 ZIP](https://github.com/NaufalRizqullah/Candice/releases/tag/v0.1.0) against a built-in SHA-256 digest before running setup. The digest covers the ZIP only. For a fixed installer, replace `main` in the URL with the full commit ID you reviewed, for example [11adeb324ebf2f06533120e8824d9c21eec2aba4](https://github.com/NaufalRizqullah/Candice/blob/11adeb324ebf2f06533120e8824d9c21eec2aba4/install.py).
+The commands above execute [install.py from main](https://github.com/NaufalRizqullah/Candice/blob/main/install.py). The installer checks the [v0.1.0 ZIP](https://github.com/NaufalRizqullah/Candice/releases/tag/v0.1.0) against a built-in SHA-256 digest before running setup. In a Skills CLI project, the installer separately checks the bundled setup script and skill against a pinned SHA-256 digest before using them with the release core. For a fixed installer, replace `main` in the URL with the full commit ID you reviewed, for example [11adeb324ebf2f06533120e8824d9c21eec2aba4](https://github.com/NaufalRizqullah/Candice/blob/11adeb324ebf2f06533120e8824d9c21eec2aba4/install.py).
 
-For offline setup, save the installer and the original `candice-verify-v0.1.0.zip` in the same folder outside your project. Run the saved installer from your project, using `python3` on macOS or Linux.
+The example revision above supports the standalone route only. For offline setup, save the installer and the original `candice-verify-v0.1.0.zip` in the same folder outside your project. Run the saved installer from your project, using `python3` on macOS or Linux.
 
 ```sh
 python -IB "/path/to/install.py" init APP-42
@@ -86,6 +86,35 @@ python -IB "/path/to/install.py" init APP-42
 If you already extracted the ZIP, use the [package setup instructions](#quick-start) instead.
 
 </details>
+
+## Install with npx skills
+
+In a trusted Git checkout with a commit, run this from the project root and select **Codex** and **Claude Code**.
+
+```sh
+npx skills add NaufalRizqullah/Candice
+```
+
+For a non-interactive project install, use `npx skills add NaufalRizqullah/Candice -a codex claude-code -y`. Add `--copy` if you prefer separate folders. Review any custom files in existing skill directories before letting Skills CLI replace them. Use project scope for Candice.
+
+**First ticket.** Skills CLI installs the skill files. It does not execute Python or register a ticket. Open a new session in the same project and enter **one** of these prompts. Replace `APP-42` with your ticket ID.
+
+| Host | Register tests | Verify and save |
+|---|---|---|
+| Codex | `$candice-verify init APP-42` | `$candice-verify verify APP-42 and save` |
+| Claude Code | `/candice-verify init APP-42` | `/candice-verify verify APP-42 and save` |
+
+To register directly in the terminal, activate the project's Python 3.11+ environment and run the bundled setup. On macOS and Linux, use `python3` if needed.
+
+```sh
+python -IB .agents/skills/candice-verify/scripts/setup.py init APP-42
+```
+
+This installs the local checker, prepares both adapters and registers project tests without running them. Review the selected tests. Use [explicit selection](#example-ticket) for a focused change or more than 32 selectors. For a Claude-only copy, replace `.agents` with `.claude` in the path.
+
+**Already have a ticket?** After adding the skill to a project set up through GitHub, use `install` instead of `init APP-42`, then run `doctor APP-42`. Existing profiles and saved results stay in place. The current [GitHub installer](#one-command-setup) also works after Skills CLI. Use the same version of the skill and installer. Older installers and the original v0.1.0 ZIP alone predate Skills CLI support.
+
+Node.js and npm are only needed for the [Skills CLI](https://github.com/vercel-labs/skills) installation route. Candice runs Python tests with the project's interpreter. To skip Node.js entirely, use the GitHub command above.
 
 ## Replay a real regression
 
@@ -289,7 +318,9 @@ For a separate review step, use `inspect` and then `verify --basis HEX` with the
 | `.git/candice/` | Checker, test runners, license, and local ticket profiles |
 | `.candice/local/` | Saved handoffs, one JSON file per ticket |
 
-Setup keeps these files out of normal Git tracking. Back up the profiles and notes together before replacing the checkout. Profiles record the project root and Git executable. Moving them to a different location can require a new setup.
+Setup keeps these files out of normal Git tracking. With Skills CLI, Candice leaves the managed packages and the Claude-to-Codex link in place. During `init` or `install`, it adds only the applicable Candice skill paths to `.git/info/exclude` so bundled development tests and links stay out of project discovery. The shared `skills-lock.json` belongs to Skills CLI and may appear in Git status. Candice leaves it unchanged and visible.
+
+Back up the profiles and notes together before replacing the checkout. Profiles record the project root and Git executable. Moving them to a different location can require a new setup.
 
 **Use trusted projects.** Verification executes project tests, which can have side effects. Candice uses isolated Python processes with a limited environment. It disables automatic third-party pytest plugin loading and clears configured `addopts`. Tests that depend on plugins, environment variables, writable temporary directories, or external services may need a separate test run.
 
@@ -299,6 +330,7 @@ Skipped tests, expected failures, and checks without a recognized direct asserti
 
 | Symptom | What to do |
 |---|---|
+| The Skills CLI package differs or is incomplete | Check for custom edits, update the skill and installer together, then run the bundled setup with `install`. |
 | The skill does not appear | Open a new session in the target checkout. Check the host's skill permissions and run `doctor`. |
 | The project already has an older installation | Run `install`, then `doctor`. The installer preserves custom files and refuses to overwrite tracked assets. |
 | A test name is ambiguous | Copy the full selector from the setup message. |
@@ -324,6 +356,8 @@ python -I -B pack.py
 ```
 
 Install pytest in the development interpreter to run the pytest integration tests. The optional `jsonschema` package enables an additional validation of saved notes.
+
+Until the published ZIP includes Skills CLI support, changes to `scripts/setup.py` or `SKILL.md` require updating `SKILLS_SHA256` in `install.py`. Hash the two files in that order with a single zero byte between them. The installer tests verify this pin.
 
 The build reads `VERSION` and writes a versioned ZIP and its SHA-256 file to `.candice/releases/v0.1.0/`. The package includes this guide, [SKILL.md](SKILL.md), Codex metadata, artwork, four Python scripts, the version, and the [MIT license](LICENSE). Local profiles, saved runs, development tests, and archives stay out of the package. Move an older ZIP and its checksum aside before rebuilding if their contents differ.
 
