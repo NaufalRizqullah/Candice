@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Documented direct GitHub installation on Windows, macOS and Linux, plus an optional `candice` shortcut for the current terminal.
+- Piped installs fetch the pinned release even if the target project contains a ZIP with the same name. A saved installer still supports an adjacent offline ZIP.
 - Added a standalone installer for the published v0.1.0 package. It checks the ZIP digest before running setup and accepts a local copy for offline use.
 - Added a reproducible Click regression demo and a manual two-way handoff guide for Codex and Claude Code.
 

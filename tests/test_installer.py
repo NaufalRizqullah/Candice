@@ -1,4 +1,5 @@
-"""Exercise the standalone installer without GitHub access."""
+"""Exercise file and stdin installation without GitHub access."""
+from contextlib import chdir
 import hashlib
 import io
 from pathlib import Path
@@ -71,6 +72,24 @@ class InstallerTests(unittest.TestCase):
                 install.main(["-C", str(self.project)])
             runner.assert_not_called()
         self.assertFalse((self.project / ".git/candice").exists())
+
+    def test_stdin_ignores_a_same_named_project_zip(self):
+        local = self.project / install.ARCHIVE
+        local.write_bytes(b"unrelated project archive")
+        self.download.return_value = io.BytesIO(self.data)
+        with patch.object(install, "__file__", "<stdin>"), chdir(self.project):
+            self.assertEqual(0, install.main([]))
+        self.download.assert_called_once_with(install.URL, timeout=30)
+        self.assertEqual(b"unrelated project archive", local.read_bytes())
+        self.assertTrue((self.project / ".git/candice/check.py").is_file())
+
+    def test_stdin_download_failure_leaves_no_installation(self):
+        self.download.side_effect = TimeoutError("offline")
+        with patch.object(install, "__file__", "<stdin>"), chdir(self.project):
+            with self.assertRaisesRegex(TimeoutError, "offline"):
+                install.main(["init", "APP-42"])
+        for name in (".git/candice", ".agents", ".claude", ".candice"):
+            self.assertFalse((self.project / name).exists())
 
     def test_help_and_version_are_local(self):
         self.assertEqual(0, install.main(["--help"]))

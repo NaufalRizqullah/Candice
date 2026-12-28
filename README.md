@@ -4,23 +4,88 @@
 
 **Pick up a code change in a new session and check that it still works.** Candice Verify is a project-local skill for Codex and Claude Code. It connects a ticket ID to a requirement, a set of Python tests, and a history of verification runs.
 
-Suppose a checkout change makes standard shipping free at exactly $100. You also need to keep charging for express delivery. Register a test for the new threshold and a control for express delivery. If the next session fixes the threshold but breaks express delivery, Candice checks both and reports the regression.
-
-[One-command setup](#one-command-setup) · [Click demo](#replay-a-real-regression) · [Example ticket](#example-ticket) · [Session handoff](#session-handoff) · [Results](#reading-results) · [CLI](#command-line-reference)
+[Install from GitHub](#one-command-setup) · [Click demo](#replay-a-real-regression) · [Example ticket](#example-ticket) · [Session handoff](#session-handoff) · [Results](#reading-results) · [CLI](#command-line-reference)
 
 ## One-command setup
 
-From the root of a **trusted Python project**, run the standalone `install.py` from this source checkout. Use Python 3.11+ and a regular Git checkout with at least one commit. Replace the script path and ticket ID.
+At the root of a **trusted Git project**, activate your Python 3.11+ environment. Use a regular checkout with at least one commit. Pick one command below to run the [installer from GitHub main](https://github.com/NaufalRizqullah/Candice/blob/main/install.py). No Candice clone or global installation is required.
 
-```sh
-python -I -B "/path/to/Candice/install.py" init APP-42
+**Windows · PowerShell**
+
+```powershell
+curl.exe -fsSL https://github.com/NaufalRizqullah/Candice/raw/main/install.py | python -IB -
 ```
 
-This installs both project-local skills and registers the tests Candice discovers. It runs no tests. Check the printed list before starting a new session. For a large suite, select tests explicitly as in the [example ticket](#example-ticket). When you register a ticket with `--change`, describe the expected behavior with `--scope`. To install the skills without registering a ticket, omit `init APP-42`.
+**macOS · Zsh** and **Linux · Bash**
 
-The standalone script downloads the [v0.1.0 release ZIP](https://github.com/NaufalRizqullah/Candice/releases/tag/v0.1.0), checks its pinned SHA-256, and runs setup from a temporary folder. It needs only Python and Git. For offline use, keep the original `candice-verify-v0.1.0.zip` beside `install.py`. The script checks the local file first and stops if it differs. Already extracted the release? Use the [package commands](#quick-start) below.
+```sh
+curl -fsSL https://github.com/NaufalRizqullah/Candice/raw/main/install.py | python3 -IB -
+```
 
-In a new **Codex** chat, enter `$candice-verify verify APP-42 and save`. In **Claude Code**, enter `/candice-verify read APP-42` in the same checkout to recover that run. Either host can go first.
+**Already using uv?** This alternative works without curl and skips project synchronization.
+
+```sh
+uv run --no-project https://github.com/NaufalRizqullah/Candice/raw/main/install.py
+```
+
+Look for the SHA-256 confirmation and an `OK` line for Codex and Claude Code. Both skills are local to this checkout. A repeat install can report `0 files installed`. If the download fails or the confirmation is missing, stop and check the error.
+
+**Register your first ticket.** The commands above install the skills only. To install and register in one step, append `init APP-42` to your command, keeping the final `-` if you use curl. You can also rerun the command with these arguments later. Replace `APP-42` with your ticket ID. Check the list of tests registered as controls. No tests run during registration. For more than 32 selectors, choose a smaller set with [explicit test selection](#example-ticket).
+
+After registration, open a new session in the same checkout. Ask Codex to `$candice-verify verify APP-42 and save` or Claude Code to `/candice-verify verify APP-42 and save`. Either host can [resume the ticket](#session-handoff).
+
+<details>
+<summary><strong>Shorter commands for this terminal</strong> · candice init APP-42</summary>
+
+Define the function once in a new shell if the name `candice` is free. It lasts until you close that shell. It downloads the installer on each call and leaves your profile unchanged.
+
+**Windows PowerShell**
+
+```powershell
+function candice {
+    $installer = curl.exe -fsSL https://github.com/NaufalRizqullah/Candice/raw/main/install.py
+    if ($LASTEXITCODE -ne 0 -or !$installer) { throw "Could not download Candice" }
+    $installer | python -IB - @args
+}
+```
+
+**macOS Zsh or Linux Bash**
+
+```sh
+candice() {
+    local installer
+    installer=$(curl -fsSL https://github.com/NaufalRizqullah/Candice/raw/main/install.py) || return 1
+    [ -n "$installer" ] || return 1
+    printf '%s\n' "$installer" | python3 -IB - "$@"
+}
+```
+
+Choose the command you need. `init` also installs the skills, so you can start with the second command.
+
+```sh
+candice install
+candice init APP-42
+candice doctor APP-42
+```
+
+Use a new ID for `init`. Use `doctor` for an existing ticket.
+
+</details>
+
+<details>
+<summary><strong>Review the installer, pin a revision or install offline</strong></summary>
+
+The commands above execute [install.py from main](https://github.com/NaufalRizqullah/Candice/blob/main/install.py). The installer checks the [v0.1.0 ZIP](https://github.com/NaufalRizqullah/Candice/releases/tag/v0.1.0) against a built-in SHA-256 digest before running setup. The digest covers the ZIP only. For a fixed installer, replace `main` in the URL with the full commit ID you reviewed, for example [11adeb324ebf2f06533120e8824d9c21eec2aba4](https://github.com/NaufalRizqullah/Candice/blob/11adeb324ebf2f06533120e8824d9c21eec2aba4/install.py).
+
+For offline setup, save the installer and the original `candice-verify-v0.1.0.zip` in the same folder outside your project. Run the saved installer from your project, using `python3` on macOS or Linux.
+
+```sh
+python -IB "/path/to/install.py" init APP-42
+```
+
+If you already extracted the ZIP, use the [package setup instructions](#quick-start) instead.
+
+</details>
 
 ## Replay a real regression
 
@@ -42,6 +107,8 @@ Add `--reverse` to start in Claude Code. This is a replay through the CLI with h
 
 ## How it works
 
+Suppose a checkout change makes standard shipping free at exactly $100. You also need to keep charging for express delivery. Register a test for the new threshold and a control for express delivery. If the next session fixes the threshold but breaks express delivery, Candice checks both and reports the regression.
+
 1. **Register** a ticket in a trusted Git checkout. Candice reads test definitions without importing the project and records the tests you select.
 2. **Verify** the current revision. Candice checks the project state, runs the selected tests in separate Python processes, and checks the state again. If relevant inputs change during the run, the result cannot establish a pass.
 3. **Save** when you want another session to pick up the work. The local handoff records the revision, run ID, host, results, and what to check next.
@@ -50,6 +117,8 @@ Add `--reverse` to start in Claude Code. This is a replay through the CLI with h
 Use it for a focused fix, a change in requirements, or a handoff between sessions. A `Verified` result applies only to the registered tests. Keep running your broader test suite and CI for project-wide coverage.
 
 ## Quick start
+
+Already used [GitHub setup](#one-command-setup) with `init`? [Open a new session](#3-open-a-new-session-in-your-project). The steps below cover setup from a source checkout or an extracted package.
 
 ### 1. Prepare your project
 
@@ -94,13 +163,15 @@ A read request uses the existing record and runs no tests. If you specify a revi
 
 ## Example ticket
 
-Imagine your project has two tests in `tests/test_shipping.py`. One checks the new free-shipping threshold. The other checks that express delivery still costs money. The test names below stand for tests already in your project.
+Imagine your project has two tests in `tests/test_shipping.py`. One checks the new free-shipping threshold. The other checks that express delivery still costs money. The test names below stand for tests already in your project. With the terminal shortcut defined above, run this from the project root.
 
 ```sh
-python -I -B scripts/setup.py init SHIP-17 -C "C:/dev/my-project" --scope "Standard shipping is free at or above USD 100" --change test_standard_at_100 --keep test_express_fee
+candice init SHIP-17 --scope "Standard shipping is free at or above USD 100" --change test_standard_at_100 --keep test_express_fee
 ```
 
-- `--scope` describes the intended behavior in up to 180 characters.
+For a package checkout, replace `candice` with `python -IB /path/to/Candice/scripts/setup.py`. You can also append the same arguments to your [GitHub install command](#one-command-setup).
+
+- `--scope` describes the intended behavior in up to 180 characters. It is required when registering a ticket with `--change`.
 - `--change` selects a test that distinguishes the new behavior from the old behavior. Choose a test that would fail before the fix.
 - `--keep` selects a control that should continue to pass.
 - Repeat `--change` or `--keep` to add more tests. A ticket can hold up to 32 selectors.
@@ -122,17 +193,17 @@ For a change ticket, Candice flags omitted tests in the same class or other stan
 Review the omitted tests. Add a relevant control with the following command.
 
 ```sh
-python -I -B scripts/setup.py revise SHIP-17 -C "C:/dev/my-project" --keep test_standard_below_100
+candice revise SHIP-17 --keep test_standard_below_100
 ```
 
-If you have reviewed the omissions and intend to exclude them, run `revise SHIP-17 --accept-scope` with the same project path. This records a scope decision for the revision. Candice cannot infer missing requirements, find every related test in other files, or determine whether an assertion captures the right behavior.
+If you have reviewed the omissions and intend to exclude them, run `candice revise SHIP-17 --accept-scope` in the same project. This records a scope decision for the revision. Candice cannot infer missing requirements, find every related test in other files, or determine whether an assertion captures the right behavior.
 
 ### Revise a requirement
 
 Keep the same ticket ID. Suppose the threshold changes again and the project now has an additional test for orders worth exactly USD 80.
 
 ```sh
-python -I -B scripts/setup.py revise SHIP-17 -C "C:/dev/my-project" --scope "Standard shipping is free at or above USD 80" --change test_standard_at_80
+candice revise SHIP-17 --scope "Standard shipping is free at or above USD 80" --change test_standard_at_80
 ```
 
 Existing tests remain controls. Use a new selector for new behavior. If you edited a file that contains a registered test, review its diff before adding `--accept-tests` to the revision. Use `--equivalent` with a revised `--scope` only when the wording changes and the behavior stays the same.
@@ -173,7 +244,7 @@ An illustrative report for a regression might look like this.
 
 ### Setup commands
 
-Run these from the extracted package or source root. `-C` and `--project` point to the target project. If omitted, the current directory is the target.
+Use the `candice` function in your project, append a command to the GitHub installer, or run `python -IB scripts/setup.py` from the extracted package or source root with the command and options. `-C` and `--project` point to the target project. If omitted, the current directory is the target.
 
 | Command | Purpose |
 |---|---|

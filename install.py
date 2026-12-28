@@ -1,8 +1,9 @@
 """Install Candice Verify in a trusted Git project with Python 3.11+.
 
-Run from the target project: python -I -B /path/to/install.py [init TICKET ...]
-No arguments install both adapters. Other commands go to the release setup CLI.
-For offline use, put the unmodified release ZIP next to this file.
+From the target project, run python -IB /path/to/install.py [init TICKET ...].
+With no arguments, install both adapters. Add init TICKET to register tests.
+For offline use, place the original release ZIP beside the saved installer.
+When reading the installer from stdin, always download the pinned release.
 """
 import hashlib
 from http.client import HTTPException
@@ -22,8 +23,9 @@ LIMIT = 2 * 1024 * 1024
 
 
 def package():
-    local = Path(__file__).resolve().with_name(ARCHIVE)
-    if local.is_file():
+    # Piped code has no adjacent files. A project ZIP belongs to the project.
+    local = None if __file__ == "<stdin>" else Path(__file__).resolve().with_name(ARCHIVE)
+    if local is not None and local.is_file():
         stream = local.open("rb")
     else:
         print(f"Downloading {ARCHIVE} from GitHub...", flush=True)
