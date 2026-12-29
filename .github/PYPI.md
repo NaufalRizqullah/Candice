@@ -1,6 +1,10 @@
 # Release Candice Verify to PyPI
 
-The Python distribution is `candice-verify`. Its commands are `candice` and `candice-verify`. The [first PyPI release](https://pypi.org/project/candice-verify/0.1.0/) used [Trusted Publishing](https://github.com/NaufalRizqullah/Candice/actions/runs/52413541636). Each new release reads [VERSION](../VERSION). The GitHub skill ZIP and tag are independent of the Python distributions.
+The Python distribution is `candice-verify`. Its commands are `candice` and `candice-verify`. The [first PyPI release](https://pypi.org/project/candice-verify/0.1.0/) used [Trusted Publishing](https://github.com/NaufalRizqullah/Candice/actions/runs/52413541636).
+
+Use [CLI_VERSION](../candice_verify/CLI_VERSION) for the Python package and both CLI commands. The root [VERSION](../VERSION) identifies the bundled skill and the GitHub ZIP. Keep it unchanged for Python-only releases so existing Skills CLI installations stay compatible.
+
+The PyPI description lives in `[project.readme]` in [pyproject.toml](../pyproject.toml). Before publishing, check that each image URL returns the expected public image. Changes to the description require a new package version.
 
 ## Preview without publishing
 
@@ -30,7 +34,7 @@ PyPI converted the [pending publisher](https://docs.pypi.org/trusted-publishers/
 ## Publish only after approval
 
 1. Review the intended commit on `main`, its version and the preview. Confirm the version is unused on PyPI. A fresh run rebuilds the distributions, so check the commit and hashes of **that run** before approving it.
-2. Run **Prepare or publish to PyPI** from `main`. Enter the exact contents of `VERSION` in **publish_version**, without a leading `v`. This requests a real PyPI upload. A different version fails validation.
+2. Run **Prepare or publish to PyPI** from `main`. Enter the exact contents of `candice_verify/CLI_VERSION` in **publish_version**, without a leading `v`. This requests a real PyPI upload. A different version fails validation.
 3. Wait for all three test jobs to pass. Review the artifact from this run and approve the `pypi` deployment. Only the two files built and checked in that run are published. The publish job never checks out or builds the project.
 4. Verify the files and their SHA-256 digests on the [PyPI project page](https://pypi.org/project/candice-verify/). In a clean environment using the public index, run the following commands.
 

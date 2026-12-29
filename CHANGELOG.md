@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 on PyPI
+
+- Added the Candice banner, a Click regression replay and a copyable Codex to Claude Code handoff to the PyPI description.
+- Separated the Python package version from the bundled skill version. The CLI reports `0.1.1` and keeps the same `0.1.0` skill files used by the GitHub installer and Skills CLI.
+
 ## 0.1.0 on PyPI — 2026-12-29
 
 - Published [candice-verify 0.1.0](https://pypi.org/project/candice-verify/0.1.0/) through GitHub Actions using Trusted Publishing. Run `uvx candice-verify --help` or install both commands with `pipx install candice-verify`.

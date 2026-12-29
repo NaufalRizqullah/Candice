@@ -7,6 +7,7 @@
 *.svg text eol=lf
 *.png binary
 VERSION text eol=lf
+CLI_VERSION text eol=lf
 .gitignore text eol=lf
 .gitattributes text eol=lf
 *.json text eol=lf

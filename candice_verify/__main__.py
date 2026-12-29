@@ -10,7 +10,8 @@ import sys
 ROOT = Path(__file__).resolve().parent
 if not (ROOT / "VERSION").is_file():  # Source checkout or editable installation.
     ROOT = ROOT.parent
-VERSION = (ROOT / "VERSION").read_text(encoding="ascii").strip()
+# The bundled skill keeps its own VERSION for existing Skills CLI installations.
+VERSION = Path(__file__).with_name("CLI_VERSION").read_text(encoding="ascii").strip()
 SETUP = ("install", "init", "revise", "doctor")
 READ = ("read", "inspect")
 VERIFY = ("verify", "check", "resume")

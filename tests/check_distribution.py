@@ -9,7 +9,7 @@ import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = (ROOT / "VERSION").read_text(encoding="ascii").strip()
+VERSION = (ROOT / "candice_verify/CLI_VERSION").read_text(encoding="ascii").strip()
 
 
 def prepare_index(root):
