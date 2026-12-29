@@ -162,33 +162,27 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(saved, note.read_bytes())
         self.assertFalse(list(unrelated.iterdir()))
 
-    def test_skills_bootstrap_rejects_unapproved_code_before_execution(self):
+    def test_installer_rejects_modified_skills_without_executing_project_code(self):
         folder = self.skills_copy(".agents")
-        for name in ("scripts/setup.py", "SKILL.md"):
-            with self.subTest(name=name), patch.object(install.subprocess, "run") as runner:
+        for name in ("scripts/setup.py", "SKILL.md", "scripts/candice.py", "VERSION"):
+            with self.subTest(name=name):
                 source = folder / name
                 original = source.read_bytes()
-                source.write_bytes(b"modified")
-                with self.assertRaisesRegex(ValueError, "Unrecognized Skills CLI"):
-                    install.main(["init", demo.TASK, "-C", str(self.project)])
-                runner.assert_not_called()
+                source.write_bytes(b"raise SystemExit(99)\n")
+                self.assertEqual(2, install.main(["install", "-C", str(self.project)]))
+                self.assertFalse((self.project / ".git/candice").exists())
+                self.assertEqual(b"raise SystemExit(99)\n", source.read_bytes())
                 source.write_bytes(original)
-        (folder / "scripts/candice.py").write_bytes(b"modified")
+
+    def test_version_alone_cannot_identify_an_older_skills_package(self):
+        folder = self.skills_copy(".agents")
+        (folder / "VERSION").write_bytes(b"0.1.0\n")
         self.assertEqual(2, install.main(["install", "-C", str(self.project)]))
         self.assertFalse((self.project / ".git/candice").exists())
 
-    def test_skills_cli_only_claude_copy_and_pinned_setup(self):
+    def test_skills_cli_only_claude_copy_and_archive_setup(self):
         folder = self.skills_copy(".claude")
-        # Simulate the old release with no support for the shared layout.
-        with zipfile.ZipFile(self.archive, "w") as output, zipfile.ZipFile(io.BytesIO(self.data)) as source:
-            for name in source.namelist():
-                data = source.read(name)
-                if name.endswith(("/scripts/setup.py", "/SKILL.md")):
-                    data = b"raise SystemExit(99)"
-                output.writestr(name, data)
-        digest = hashlib.sha256(self.archive.read_bytes()).hexdigest()
-        with patch.object(install, "SHA256", digest):
-            self.assertEqual(0, install.main([f"--project={self.project}", *demo.R1]))
+        self.assertEqual(0, install.main([f"--project={self.project}", *demo.R1]))
         self.assertEqual((pack.ROOT / "SKILL.md").read_bytes(), (folder / "SKILL.md").read_bytes())
         self.assertIn("--host codex", (self.project / ".agents/skills/candice-verify/SKILL.md").read_text())
         self.assertEqual(1, demo.call(self.project, "claude-code")["revision"])
@@ -198,3 +192,6 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(0, install.main(["--version"]))
         self.download.assert_not_called()
         self.assertEqual(pack.VERSION, install.VERSION)
+        self.assertEqual(self.archive.name, install.ARCHIVE)
+        self.assertEqual(f"https://github.com/NaufalRizqullah/Candice/releases/download/"
+                         f"v{pack.VERSION}/{self.archive.name}", install.URL)

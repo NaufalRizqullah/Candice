@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+
+- Use one version for the Python distribution, both CLI commands, the bundled skill and the GitHub ZIP. Release checks verify the standalone installer's version and ZIP checksum.
+- Run setup directly from the verified ZIP. Existing, unmodified 0.1.0 Skills CLI installations can keep their files, local tickets and saved results during the upgrade.
+- Build the PyPI quick start from the GitHub README. Link to the latest PyPI release and update the pipx installation guide.
+
 ## 0.1.1 on PyPI
 
 - Added the Candice banner, a Click regression replay and a copyable Codex to Claude Code handoff to the PyPI description.

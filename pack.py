@@ -1,6 +1,8 @@
 """Build a portable skill ZIP from an explicit file list using only Python."""
+import argparse
 import hashlib
 import re
+import runpy
 from pathlib import Path
 import zipfile
 
@@ -29,7 +31,8 @@ def build(folder=ROOT / ".candice/releases" / f"v{VERSION}"):
                 info = zipfile.ZipInfo(name)
                 info.create_system = 3
                 info.external_attr = 0o100644 << 16
-                z.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED)
+                # Store the small payload so the installer pin is independent of zlib.
+                z.writestr(info, data)
     with zipfile.ZipFile(archive) as z:
         if z.namelist() != list(entries) or any(z.read(k) != v for k, v in entries.items()):
             raise FileExistsError(f"The existing ZIP differs. Move {archive} before building a new package.")
@@ -43,7 +46,22 @@ def build(folder=ROOT / ".candice/releases" / f"v{VERSION}"):
     return archive
 
 
+def check_installer(archive):
+    installer = runpy.run_path(str(ROOT / "install.py"))
+    if installer["VERSION"] != VERSION or installer["ARCHIVE"] != archive.name:
+        raise ValueError("Align install.py with VERSION and rebuild the release ZIP.")
+    if hashlib.sha256(archive.read_bytes()).hexdigest() != installer["SHA256"]:
+        raise ValueError("The ZIP differs from install.py. Review the release before updating SHA256.")
+
+
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-installer", action="store_true",
+                        help="Check the release version and ZIP digest against install.py.")
+    args = parser.parse_args()
     output = build()
     print(output)
     print(output.with_suffix(".zip.sha256").read_text(encoding="ascii").strip())
+    if args.check_installer:
+        check_installer(output)
+        print("OK | Installer version and SHA-256 match the skill ZIP.")

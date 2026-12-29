@@ -21,6 +21,9 @@ LOCAL = Path(".candice/local")
 SKILL = "candice-verify"
 CODEX = Path(".agents/skills") / SKILL
 CLAUDE = Path(".claude/skills") / SKILL
+# The previous Skills CLI bundle shipped with both Python 0.1.0 and 0.1.1.
+# Its other managed files must still match the current package byte for byte.
+LEGACY_SETUP = (b"0.1.0\n", "f50e906c63cce39df9a7332bfee1f628bbe1c62092ad98599a8798d634b7c554")
 # Only known, unmodified assets may be upgraded by an explicit install.
 STAGE_06 = {
     CODEX / "SKILL.md": "fb9eb9773e1a4e4bff515de557e1e222d9a80be0f3d23fde51d7f0c7ce6684aa",
@@ -235,13 +238,20 @@ def managed_skills():
         local_file(setup)
         if not setup.is_file():
             continue
+        version = folder / "VERSION"
+        local_file(version)
+        current = ((HERE.parent / "VERSION").read_bytes(), core.file_hash(HERE / "setup.py"))
+        installed = (core.read_bytes(version), core.file_hash(setup)) if version.is_file() else None
+        require(installed in (current, LEGACY_SETUP),
+                f"Different or incomplete Skills CLI package at {folder}. Review it before updating.")
         for name in ("SKILL.md", "agents/openai.yaml", "assets/candice.svg", "assets/candice.png",
-                     "scripts/setup.py", "scripts/candice.py",
-                     "scripts/probe.py", "scripts/pytest_probe.py", "VERSION", "LICENSE"):
+                     "scripts/candice.py", "scripts/probe.py", "scripts/pytest_probe.py", "LICENSE"):
             path = folder / name
             local_file(path)
             require(path.is_file() and core.file_hash(path) == core.file_hash(HERE.parent / name),
                     f"Different or incomplete Skills CLI package at {path}. Review it before updating.")
+        if installed == LEGACY_SETUP:
+            print(f"Keeping the compatible 0.1.0 skill at {folder}. Update it through Skills CLI.")
         managed.add(folder)
     return managed
 

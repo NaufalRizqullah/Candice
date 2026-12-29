@@ -27,7 +27,7 @@ class CliTests(unittest.TestCase):
         return result.stdout if result.stdout else result.stderr
 
     def test_version_help_and_missing_install_leave_project_untouched(self):
-        version = CLI.with_name("CLI_VERSION").read_text(encoding="ascii").strip()
+        version = (ROOT / "VERSION").read_text(encoding="ascii").strip()
         self.assertEqual(f"Candice Verify {version}", self.cli("--version").strip())
         self.assertIn("candice verify", self.cli("--help"))
         self.assertIn("--keep", self.cli("init", "--help"))

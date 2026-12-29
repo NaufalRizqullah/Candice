@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_version:
-        description: "Leave blank for a preview. To publish to PyPI, enter the exact candice_verify/CLI_VERSION (no v)."
+        description: "Leave blank for a preview. To publish to PyPI, enter the exact VERSION (no v)."
         required: false
         type: string
         default: ""

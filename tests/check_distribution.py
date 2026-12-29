@@ -12,12 +12,17 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = (ROOT / "candice_verify/CLI_VERSION").read_text(encoding="ascii").strip()
+VERSION = (ROOT / "VERSION").read_text(encoding="ascii").strip()
 
 
-def check_guide(wheel):
+def check_wheel(wheel):
     with zipfile.ZipFile(wheel) as archive:
         metadata = archive.read(f"candice_verify-{VERSION}.dist-info/METADATA")
+        for name in ("VERSION", "SKILL.md", "LICENSE", "agents/openai.yaml",
+                     "assets/candice.png", "assets/candice.svg", "scripts/setup.py",
+                     "scripts/candice.py", "scripts/probe.py", "scripts/pytest_probe.py"):
+            if archive.read(f"candice_verify/{name}") != (ROOT / name).read_bytes():
+                raise SystemExit(f"Bundled skill differs from the source: {name}")
     description = BytesParser().parsebytes(metadata).get_payload(decode=True).decode("utf-8")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     project = "https://pypi.org/project/candice-verify/"
@@ -43,7 +48,7 @@ def prepare_index(root):
     if {p.name for p in dist.iterdir()} != expected:
         raise SystemExit(f"Expected only {sorted(expected)} in dist/. Use a clean build directory.")
 
-    check_guide(dist / f"{stem}-py3-none-any.whl")
+    check_wheel(dist / f"{stem}-py3-none-any.whl")
     package = root / "simple/candice-verify"
     package.mkdir(parents=True)
     links = ["<!doctype html><html><body>"]

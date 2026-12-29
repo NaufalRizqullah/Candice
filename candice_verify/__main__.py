@@ -10,8 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 if not (ROOT / "VERSION").is_file():  # Source checkout or editable installation.
     ROOT = ROOT.parent
-# The bundled skill keeps its own VERSION for existing Skills CLI installations.
-VERSION = Path(__file__).with_name("CLI_VERSION").read_text(encoding="ascii").strip()
+VERSION = (ROOT / "VERSION").read_text(encoding="ascii").strip()
 SETUP = ("install", "init", "revise", "doctor")
 READ = ("read", "inspect")
 VERIFY = ("verify", "check", "resume")
@@ -84,7 +83,7 @@ def check(project, python, command, args):
         raise ValueError("Missing project checker. Run candice install or candice init ID.")
     if checker.resolve() != checker or checker.read_bytes() != (ROOT / "scripts/candice.py").read_bytes():
         raise ValueError("Project checker differs from this CLI. Review the installation before continuing.")
-    # v0.1.0 requires a host even on reads. Only a saved run records the label.
+    # The checker requires a host even on reads. Only a saved run records the label.
     cmd = [python, "-IB", str(checker), "inspect" if read else "check", "--brief",
            "--task", options.ticket, "--host", options.host or "codex"]
     if not read and options.revision is not None:

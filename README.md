@@ -129,7 +129,7 @@ Use a new ID for `init`. Use `doctor` for an existing ticket.
 <details>
 <summary><strong>Review the installer, pin a revision or install offline</strong></summary>
 
-The GitHub commands execute [install.py from main](https://github.com/NaufalRizqullah/Candice/blob/main/install.py). The installer checks the skill ZIP against a built-in SHA-256 digest before running setup. In a Skills CLI project, it also verifies the bundled setup script and skill. To pin the installer, replace `main` in the download URL with a full commit ID you have reviewed.
+The GitHub commands execute [install.py from main](https://github.com/NaufalRizqullah/Candice/blob/main/install.py). The installer checks the skill ZIP against a built-in SHA-256 digest and runs the setup script from that ZIP. Setup checks existing Skills CLI files before making changes. To pin the installer, replace `main` in the download URL with a full commit ID you have reviewed.
 
 For offline setup, save the installer outside your project. Run `python -IB install.py --help` from its directory to see the exact release URL and expected digest. Download that ZIP alongside the installer and keep its original filename. From your project root, run the saved installer. Use `python3` on macOS or Linux if needed.
 
@@ -166,7 +166,7 @@ python -IB .agents/skills/candice-verify/scripts/setup.py init APP-42
 
 This installs the local checker, prepares both adapters and registers project tests without running them. Review the selected tests. Use [explicit selection](#example-ticket) for a focused change or more than 32 selectors. For a Claude-only copy, replace `.agents` with `.claude` in the path.
 
-**Already have a ticket?** After adding the skill to a project set up through GitHub, use `install` instead of `init APP-42`, then run `doctor APP-42`. Existing profiles and saved results stay in place. For projects managed by Skills CLI, use the current [GitHub installer](#one-command-setup) or the bundled setup script. The original standalone ZIP predates Skills CLI support.
+**Already have a ticket?** After adding the skill to a project set up through GitHub, use `install` instead of `init APP-42`, then run `doctor APP-42`. Existing profiles and saved results stay in place. You can use the [GitHub installer](#one-command-setup), the matching release ZIP or the Python CLI with a Skills CLI installation.
 
 Node.js and npm are only needed for the [Skills CLI](https://github.com/vercel-labs/skills) installation route. Candice runs Python tests with the project's interpreter. To skip Node.js entirely, use [PyPI](#install-by-name-from-pypi) or the GitHub command above.
 
@@ -185,7 +185,9 @@ uvx candice-verify --help
 
 If your terminal cannot find `candice` after a pipx install, run `pipx ensurepath` and reopen the terminal. To switch from a GitHub installation managed by pipx, run `pipx uninstall candice-verify` and then `pipx install candice-verify`. Project tickets and history stay in the checkout.
 
-**Which version am I running?** `candice --version` reports the Python CLI version. The GitHub installer and `python -IB scripts/setup.py --version` report the skill version. A Python-only release can update the CLI and keep the bundled skill unchanged.
+**Which version am I running?** Starting with 0.1.2, the Python package, both CLI commands, GitHub installer and skill ZIP share one release number. Check `candice --version`, `python -IB install.py --version` from the installer directory or `python -IB scripts/setup.py --version` from the extracted ZIP.
+
+**Upgrading an existing project.** Upgrade the CLI first if you use it. The 0.1.0 and 0.1.1 Python packages both shipped the 0.1.0 skill. The new setup recognizes unmodified Skills CLI copies of that skill and leaves them in place. To update those copies too, review any local edits and repeat the [Skills CLI installation](#install-with-npx-skills) with the same agents and layout. Then run `candice install` and `candice doctor APP-42` with your existing ticket ID. Without the CLI, run the same setup commands through the installer or `scripts/setup.py`.
 
 ### Install the CLI from GitHub
 
@@ -456,7 +458,7 @@ python -I -B pack.py
 
 Install pytest in the development interpreter to run the pytest integration tests. The optional `jsonschema` package enables an additional validation of saved notes.
 
-Until the published ZIP includes Skills CLI support, changes to `scripts/setup.py` or `SKILL.md` require updating `SKILLS_SHA256` in `install.py`. Hash the two files in that order with a single zero byte between them. The installer tests verify this pin.
+For a release, review the final ZIP and set the standalone installer's `VERSION` and `SHA256` to match it. Run `python -IB pack.py --check-installer` before publishing. The installer must work by itself, including when piped to Python.
 
 The skill build reads `VERSION` and writes a ZIP and its SHA-256 file to `.candice/releases/v<skill-version>/`. The package includes this guide, [SKILL.md](SKILL.md), Codex metadata, artwork, four Python scripts, the version, and the [MIT license](LICENSE). Local profiles, saved runs, development tests, and archives stay out of the package. Move an older ZIP and its checksum aside before rebuilding if their contents differ.
 
@@ -473,7 +475,7 @@ python -IB tests/check_distribution.py
 
 The check validates the PyPI description, prepares pipx in a temporary directory, then directs both tools to a local package index containing only the new wheel and source archive. It checks `uvx candice-verify`, `pipx install candice-verify` and both installed commands. Tool setup may require internet access.
 
-The Python package reads its version from `candice_verify/CLI_VERSION`. Each build takes the introduction and install commands from the top of this README for the next PyPI release. It ships the same setup, checker, test runners, skill template and host assets used by the other installers. The Python CLI has no third-party runtime dependencies. The source distribution and wheel in `dist/` are separate from the GitHub skill ZIP.
+The Python package reads the same root `VERSION` file as the skill ZIP. Each build takes the introduction and install commands from the top of this README for the next PyPI release. It ships the same setup, checker, test runners, skill template and host assets used by the other installers. The Python CLI has no third-party runtime dependencies. The source distribution and wheel in `dist/` are separate from the GitHub skill ZIP.
 
 Maintainers can follow the [PyPI release guide](https://github.com/NaufalRizqullah/Candice/blob/main/.github/PYPI.md) to verify Trusted Publishing settings, preview the packages and authorize a release. Pushes, tags and GitHub releases never trigger a PyPI upload.
 

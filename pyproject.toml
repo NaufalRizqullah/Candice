@@ -38,13 +38,12 @@ footer = """
 """
 
 [tool.hatch.version]
-path = "candice_verify/CLI_VERSION"
+path = "VERSION"
 pattern = '^(?P<version>\d+\.\d+\.\d+)$'
 
 [tool.hatch.build.targets.sdist]
 include = [
     "/candice_verify/*.py",
-    "/candice_verify/CLI_VERSION",
     "/scripts/*.py",
     "/agents/openai.yaml",
     "/assets/candice.svg",
