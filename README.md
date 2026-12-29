@@ -1,10 +1,23 @@
 # ![Candice Verify](assets/banner.png)
 
-**v0.1.0** · Python 3.11+ · unittest & pytest · [MIT](LICENSE)
+**[PyPI v0.1.0](https://pypi.org/project/candice-verify/0.1.0/)** · Python 3.11+ · unittest & pytest · [MIT](LICENSE)
 
 **Pick up a code change in a new session and check that it still works.** Candice Verify is a project-local skill for Codex and Claude Code. It connects a ticket ID to a requirement, a set of Python tests, and a history of verification runs.
 
-[Python CLI](#native-python-cli) · [Install from GitHub](#one-command-setup) · [Install with npx](#install-with-npx-skills) · [Click demo](#replay-a-real-regression) · [Example ticket](#example-ticket) · [Session handoff](#session-handoff) · [Results](#reading-results) · [CLI](#command-line-reference)
+[Install from PyPI](#install-by-name-from-pypi) · [Install from GitHub](#one-command-setup) · [Install with npx](#install-with-npx-skills) · [Click demo](#replay-a-real-regression) · [Example ticket](#example-ticket) · [Session handoff](#session-handoff) · [Results](#reading-results) · [CLI](#command-line-reference)
+
+## Start with PyPI
+
+With [uv](https://docs.astral.sh/uv/getting-started/installation/), run these commands from a trusted Git project with Python 3.11+, at least one commit, and existing unittest or pytest tests. Replace `APP-42` with a new ticket ID.
+
+```sh
+uvx candice-verify init APP-42
+uvx candice-verify verify APP-42
+```
+
+`init` installs both project skills and registers tests. `verify` runs them. If the ticket already exists, skip `init`. For more than 32 test selectors, [choose the tests explicitly](#example-ticket). Keep your test dependencies in the project's `.venv` or [choose the Python interpreter](#verify-a-ticket).
+
+To install once, run `pipx install candice-verify` and use `candice` in place of `uvx candice-verify`. See the [Python CLI guide](#native-python-cli) for setup and handoffs.
 
 ## One-command setup
 
@@ -114,7 +127,7 @@ This installs the local checker, prepares both adapters and registers project te
 
 **Already have a ticket?** After adding the skill to a project set up through GitHub, use `install` instead of `init APP-42`, then run `doctor APP-42`. Existing profiles and saved results stay in place. The current [GitHub installer](#one-command-setup) also works after Skills CLI. Use the same version of the skill and installer. Older installers and the original v0.1.0 ZIP alone predate Skills CLI support.
 
-Node.js and npm are only needed for the [Skills CLI](https://github.com/vercel-labs/skills) installation route. Candice runs Python tests with the project's interpreter. To skip Node.js entirely, use the GitHub command above.
+Node.js and npm are only needed for the [Skills CLI](https://github.com/vercel-labs/skills) installation route. Candice runs Python tests with the project's interpreter. To skip Node.js entirely, use [PyPI](#install-by-name-from-pypi) or the GitHub command above.
 
 ## Native Python CLI
 
@@ -122,14 +135,13 @@ Candice runs on Python 3.11+ and Git. It includes the verifier and both project 
 
 ### Install by name from PyPI
 
-**Pending first release.** Use the [GitHub commands](#install-the-cli-from-github) until the official `candice-verify` package is published. The following commands are for use **after** that release. Choose one method on Windows, macOS or Linux.
+Choose one way to run [`candice-verify` from PyPI](https://pypi.org/project/candice-verify/) on Windows, macOS or Linux. The package includes the CLI and skills for both Codex and Claude Code.
 
-Run on demand with [uv](https://docs.astral.sh/uv/getting-started/installation/). Use `uvx candice-verify` wherever the examples use `candice`.
+**Run on demand with uvx**
 
 ```sh
 uvx candice-verify --version
-uvx candice-verify init APP-42
-uvx candice-verify verify APP-42
+uvx candice-verify --help
 ```
 
 For a persistent installation, [pipx](https://pipx.pypa.io/stable/installation/) provides both `candice` and `candice-verify`.
@@ -139,11 +151,11 @@ pipx install candice-verify
 candice --version
 ```
 
-If your terminal cannot find `candice`, run `pipx ensurepath` and reopen the terminal. To switch an existing pipx installation from GitHub to PyPI after release, run `pipx uninstall candice-verify` and then `pipx install candice-verify`. Project tickets and history stay in the checkout.
+If your terminal cannot find `candice`, run `pipx ensurepath` and reopen the terminal. To switch an existing pipx installation from GitHub to PyPI, run `pipx uninstall candice-verify` and then `pipx install candice-verify`. Project tickets and history stay in the checkout.
 
 ### Install the CLI from GitHub
 
-These commands work today. Choose one.
+To try the latest code on `main`, choose one of the following commands. For the published package, use [PyPI](#install-by-name-from-pypi).
 
 ```sh
 uvx --from git+https://github.com/NaufalRizqullah/Candice.git candice-verify --version
@@ -205,7 +217,7 @@ Use it for a focused fix, a change in requirements, or a handoff between session
 
 ## Quick start
 
-Already used [GitHub setup](#one-command-setup) with `init`? [Open a new session](#3-open-a-new-session-in-your-project). The steps below cover setup from a source checkout or an extracted package.
+Already registered a ticket using `init`? [Open a new session](#3-open-a-new-session-in-your-project). The steps below cover setup from a source checkout or an extracted package.
 
 ### 1. Prepare your project
 
@@ -444,7 +456,7 @@ The check prepares pipx in a temporary directory, then directs both tools to a l
 
 The package reads its version from `VERSION`. It ships the same setup, checker, test runners, skill template and host assets used by the other installers. The Python CLI has no third-party runtime dependencies. The source distribution and wheel in `dist/` are separate from the GitHub skill ZIP.
 
-Maintainers can follow the [PyPI release guide](.github/PYPI.md) to configure Trusted Publishing, preview the packages and authorize a release. Pushes, tags and GitHub releases never trigger a PyPI upload.
+Maintainers can follow the [PyPI release guide](.github/PYPI.md) to verify Trusted Publishing settings, preview the packages and authorize a release. Pushes, tags and GitHub releases never trigger a PyPI upload.
 
 ## License
 

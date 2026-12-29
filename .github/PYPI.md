@@ -1,6 +1,6 @@
 # Release Candice Verify to PyPI
 
-The Python distribution is `candice-verify`. Its commands are `candice` and `candice-verify`. The first planned version is `0.1.0`, read from [VERSION](../VERSION). The existing GitHub skill ZIP and tag are independent of this release.
+The Python distribution is `candice-verify`. Its commands are `candice` and `candice-verify`. The [first PyPI release](https://pypi.org/project/candice-verify/0.1.0/) used [Trusted Publishing](https://github.com/NaufalRizqullah/Candice/actions/runs/52413541636). Each new release reads [VERSION](../VERSION). The GitHub skill ZIP and tag are independent of the Python distributions.
 
 ## Preview without publishing
 
@@ -10,10 +10,10 @@ The Python distribution is `candice-verify`. Its commands are `candice` and `can
 
 The preview needs no PyPI account. Pushes, pull requests, tags and GitHub releases cannot start the publish job.
 
-## Set up trust before the first public upload
+## Verify the existing publisher
 
-1. In [GitHub Environments](https://github.com/NaufalRizqullah/Candice/settings/environments), create `pypi`. Under **Deployment branches and tags**, allow only the branch `main`. Set a required reviewer for release approval. For a solo project, keep self-review available if you are the only reviewer.
-2. Sign in to the intended PyPI owner account. Confirm that the project name is still available. Open [Publishing](https://pypi.org/manage/account/publishing/) and add a pending GitHub publisher using the fields below. If this project already belongs to you, use the project's publishing settings instead. Stop if another account owns the name.
+1. In [GitHub Environments](https://github.com/NaufalRizqullah/Candice/settings/environments), check that `pypi` allows deployments only from the `main` branch and requires reviewer approval. For a solo project, keep self-review available if you are the only reviewer.
+2. Sign in to PyPI as a project owner and check the existing GitHub publisher under [project publishing settings](https://pypi.org/manage/project/candice-verify/settings/publishing/). Confirm it matches the fields below.
 
 | PyPI field | Value |
 | --- | --- |
@@ -25,7 +25,7 @@ The preview needs no PyPI account. Pushes, pull requests, tags and GitHub releas
 
 Use the filename of [the publishing workflow](workflows/publish.yml). The reusable test workflow only builds and checks the distributions. The publish job alone has `id-token: write`. GitHub supplies a short-lived identity for [Trusted Publishing](https://docs.pypi.org/trusted-publishers/using-a-publisher/). Leave API tokens, passwords and repository secrets out of this setup.
 
-A [pending publisher](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/) creates the project on first publication. It does not reserve the name.
+PyPI converted the [pending publisher](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/) on the first publication. Reuse the project publisher for later releases.
 
 ## Publish only after approval
 
@@ -41,6 +41,6 @@ candice --version
 candice-verify --version
 ```
 
-Confirm all commands report the released version. Update the README availability note and changelog after the public checks pass.
+Confirm all commands report the released version. Update the README version link and changelog after the public checks pass.
 
 If a run fails, inspect the job log and PyPI files before retrying. Never replace an existing distribution or silently skip a duplicate. For a corrected release, use a new version and recheck the GitHub installer and Skills CLI compatibility.

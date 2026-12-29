@@ -1,16 +1,20 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 on PyPI — 2026-12-29
 
-- Prepared a manual PyPI release workflow using Trusted Publishing. It defaults to a preview and tests installation by package name with uvx and pipx.
+- Published [candice-verify 0.1.0](https://pypi.org/project/candice-verify/0.1.0/) through GitHub Actions using Trusted Publishing. Run `uvx candice-verify --help` or install both commands with `pipx install candice-verify`.
+- Added a manual release workflow that defaults to a preview and tests installation by package name.
 - Added a native Python CLI with local wheel and source builds, uvx and pipx support, and project interpreter selection. It shares existing GitHub and Skills CLI tickets and handoffs.
+
+## GitHub installer and Skills CLI updates
+
 - Added project-local installation with `npx skills add` for Codex and Claude Code. The Python installer recognizes shared and copied skill folders, preserves ticket history and excludes bundled tests from project discovery.
 - Documented direct GitHub installation on Windows, macOS and Linux. The optional shell shortcut is now `candice_setup` to avoid shadowing the native `candice` command.
 - Piped installs fetch the pinned release even if the target project contains a ZIP with the same name. A saved installer still supports an adjacent offline ZIP.
 - Added a standalone installer for the published v0.1.0 package. It checks the ZIP digest before running setup and accepts a local copy for offline use.
 - Added a reproducible Click regression demo and a manual two-way handoff guide for Codex and Claude Code.
 
-## 0.1.0
+## 0.1.0 on GitHub
 
 Initial release of Candice Verify, a project-local skill for Codex and Claude Code.
 
