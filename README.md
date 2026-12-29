@@ -1,23 +1,64 @@
 # ![Candice Verify](assets/banner.png)
 
-**[PyPI v0.1.0](https://pypi.org/project/candice-verify/0.1.0/)** · Python 3.11+ · unittest & pytest · [MIT](LICENSE)
+**[Latest release on PyPI](https://pypi.org/project/candice-verify/)** · Python 3.11+ · unittest & pytest · [MIT](LICENSE)
 
-**Pick up a code change in a new session and check that it still works.** Candice Verify is a project-local skill for Codex and Claude Code. It connects a ticket ID to a requirement, a set of Python tests, and a history of verification runs.
+**Save a test run in Codex and recheck the fix in Claude Code.** Candice Verify pairs a Python CLI with project-local skills. Each ticket records the tests for a change, the controls that protect existing behavior and the results of each saved run. Either host can start or resume the ticket in the same Git checkout.
 
-[Install from PyPI](#install-by-name-from-pypi) · [Install from GitHub](#one-command-setup) · [Install with npx](#install-with-npx-skills) · [Click demo](#replay-a-real-regression) · [Example ticket](#example-ticket) · [Session handoff](#session-handoff) · [Results](#reading-results) · [CLI](#command-line-reference)
+[Try with uvx](#try-a-handoff-with-uvx) · [Install with pipx](#install-once-with-pipx) · [GitHub installer](#one-command-setup) · [Skills CLI](#install-with-npx-skills) · [Click demo](#replay-a-real-regression) · [Session handoff](#session-handoff) · [Results](#reading-results) · [CLI](#command-line-reference)
 
 ## Start with PyPI
 
-With [uv](https://docs.astral.sh/uv/getting-started/installation/), run these commands from a trusted Git project with Python 3.11+, at least one commit, and existing unittest or pytest tests. Replace `APP-42` with a new ticket ID.
+Use Windows, macOS or Linux with Python 3.11+ and Git. Open the root of a trusted, regular Git checkout with at least one commit and existing unittest or pytest tests. Install test dependencies in the project's `.venv` or [choose the interpreter](#verify-a-ticket). Verification runs project code.
+
+### Try a handoff with uvx
+
+With [uv](https://docs.astral.sh/uv/getting-started/installation/), run the following commands in your project terminal. Replace `APP-42` with a new ticket ID. For a focused change or more than 32 test selectors, [choose the tests explicitly](#example-ticket).
 
 ```sh
 uvx candice-verify init APP-42
-uvx candice-verify verify APP-42
+uvx candice-verify verify APP-42 --host codex --save
 ```
 
-`init` installs both project skills and registers tests. `verify` runs them. If the ticket already exists, skip `init`. For more than 32 test selectors, [choose the tests explicitly](#example-ticket). Keep your test dependencies in the project's `.venv` or [choose the Python interpreter](#verify-a-ticket).
+`init` installs both project skills and registers tests. Skip it for an existing ticket. `verify` runs the selected tests and `--save` records the result.
 
-To install once, run `pipx install candice-verify` and use `candice` in place of `uvx candice-verify`. See the [Python CLI guide](#native-python-cli) for setup and handoffs.
+In the next session, open the same checkout and rerun those tests against the current code.
+
+```sh
+uvx candice-verify resume APP-42 --host claude-code --save
+```
+
+You can try both steps in a terminal without a model account. The host labels record where you ran each command. Only selected tests count toward a result.
+
+### Install once with pipx
+
+For a persistent CLI, [install pipx](https://pipx.pypa.io/stable/how-to/install-pipx.html) and run the following commands.
+
+```sh
+pipx install candice-verify
+candice --version
+```
+
+Use `candice` or `candice-verify` in place of `uvx candice-verify`. To update an existing PyPI installation, run `pipx upgrade candice-verify`. See the [CLI guide](#native-python-cli) for other installation options.
+
+## Replay a real regression
+
+An older version of Click shortened “Weigh apples vs. pears.” to “Weigh apples vs.” When the replay restores the old code, the short help test fails. The control test for filename formatting still passes. Restoring the fix makes both tests pass again.
+
+<!-- end-pypi -->
+
+From the Candice **source checkout**, run the following command with pytest installed. The demo fetches a pinned Click revision from GitHub, runs two upstream tests in a temporary checkout, and removes the checkout on exit.
+
+```sh
+python -I -B examples/click_handoff.py
+```
+
+| Step | Session | Short help | Filename formatting | Saved result |
+|---|---|---|---|---|
+| Save the fixed baseline | Codex | Pass | Pass | Verified |
+| Bring back the old code | Claude Code | Fail | Pass | Failed |
+| Restore the fix | Codex | Pass | Pass | Verified |
+
+Add `--reverse` to start in Claude Code. This is a replay through the CLI with host labels. No model account is needed. To try the handoff in your own sessions, follow the [Click walkthrough](https://github.com/NaufalRizqullah/Candice/blob/main/examples/README.md).
 
 ## One-command setup
 
@@ -88,9 +129,9 @@ Use a new ID for `init`. Use `doctor` for an existing ticket.
 <details>
 <summary><strong>Review the installer, pin a revision or install offline</strong></summary>
 
-The commands above execute [install.py from main](https://github.com/NaufalRizqullah/Candice/blob/main/install.py). The installer checks the [v0.1.0 ZIP](https://github.com/NaufalRizqullah/Candice/releases/tag/v0.1.0) against a built-in SHA-256 digest before running setup. In a Skills CLI project, the installer separately checks the bundled setup script and skill against a pinned SHA-256 digest before using them with the release core. For a fixed installer, replace `main` in the URL with the full commit ID you reviewed, for example [11adeb324ebf2f06533120e8824d9c21eec2aba4](https://github.com/NaufalRizqullah/Candice/blob/11adeb324ebf2f06533120e8824d9c21eec2aba4/install.py).
+The GitHub commands execute [install.py from main](https://github.com/NaufalRizqullah/Candice/blob/main/install.py). The installer checks the skill ZIP against a built-in SHA-256 digest before running setup. In a Skills CLI project, it also verifies the bundled setup script and skill. To pin the installer, replace `main` in the download URL with a full commit ID you have reviewed.
 
-The example revision above supports the standalone route only. For offline setup, save the installer and the original `candice-verify-v0.1.0.zip` in the same folder outside your project. Run the saved installer from your project, using `python3` on macOS or Linux.
+For offline setup, save the installer outside your project. Run `python -IB install.py --help` from its directory to see the exact release URL and expected digest. Download that ZIP alongside the installer and keep its original filename. From your project root, run the saved installer. Use `python3` on macOS or Linux if needed.
 
 ```sh
 python -IB "/path/to/install.py" init APP-42
@@ -102,7 +143,7 @@ If you already extracted the ZIP, use the [package setup instructions](#quick-st
 
 ## Install with npx skills
 
-In a trusted Git checkout with a commit, run this from the project root and select **Codex** and **Claude Code**.
+With Node.js and npm installed, run this from the root of a trusted Git checkout with a commit. Select **Codex** and **Claude Code**.
 
 ```sh
 npx skills add NaufalRizqullah/Candice
@@ -110,7 +151,7 @@ npx skills add NaufalRizqullah/Candice
 
 For a non-interactive project install, use `npx skills add NaufalRizqullah/Candice -a codex claude-code -y`. Add `--copy` if you prefer separate folders. Review any custom files in existing skill directories before letting Skills CLI replace them. Use project scope for Candice.
 
-**First ticket.** Skills CLI installs the skill files. It does not execute Python or register a ticket. Open a new session in the same project and enter **one** of these prompts. Replace `APP-42` with your ticket ID.
+**First ticket.** Skills CLI installs the skill files. It does not execute Python or register a ticket. Open a new session in the same project. Pick a host, register once, then verify in a separate prompt. Replace `APP-42` with your ticket ID.
 
 | Host | Register tests | Verify and save |
 |---|---|---|
@@ -125,7 +166,7 @@ python -IB .agents/skills/candice-verify/scripts/setup.py init APP-42
 
 This installs the local checker, prepares both adapters and registers project tests without running them. Review the selected tests. Use [explicit selection](#example-ticket) for a focused change or more than 32 selectors. For a Claude-only copy, replace `.agents` with `.claude` in the path.
 
-**Already have a ticket?** After adding the skill to a project set up through GitHub, use `install` instead of `init APP-42`, then run `doctor APP-42`. Existing profiles and saved results stay in place. The current [GitHub installer](#one-command-setup) also works after Skills CLI. Use the same version of the skill and installer. Older installers and the original v0.1.0 ZIP alone predate Skills CLI support.
+**Already have a ticket?** After adding the skill to a project set up through GitHub, use `install` instead of `init APP-42`, then run `doctor APP-42`. Existing profiles and saved results stay in place. For projects managed by Skills CLI, use the current [GitHub installer](#one-command-setup) or the bundled setup script. The original standalone ZIP predates Skills CLI support.
 
 Node.js and npm are only needed for the [Skills CLI](https://github.com/vercel-labs/skills) installation route. Candice runs Python tests with the project's interpreter. To skip Node.js entirely, use [PyPI](#install-by-name-from-pypi) or the GitHub command above.
 
@@ -135,23 +176,16 @@ Candice runs on Python 3.11+ and Git. It includes the verifier and both project 
 
 ### Install by name from PyPI
 
-Choose one way to run [`candice-verify` from PyPI](https://pypi.org/project/candice-verify/) on Windows, macOS or Linux. The package includes the CLI and skills for both Codex and Claude Code.
-
-**Run on demand with uvx**
+Follow [Start with PyPI](#start-with-pypi) for the two installation options. With uvx, refresh the cached package and check which version runs.
 
 ```sh
-uvx candice-verify --version
+uvx --refresh candice-verify --version
 uvx candice-verify --help
 ```
 
-For a persistent installation, [pipx](https://pipx.pypa.io/stable/installation/) provides both `candice` and `candice-verify`.
+If your terminal cannot find `candice` after a pipx install, run `pipx ensurepath` and reopen the terminal. To switch from a GitHub installation managed by pipx, run `pipx uninstall candice-verify` and then `pipx install candice-verify`. Project tickets and history stay in the checkout.
 
-```sh
-pipx install candice-verify
-candice --version
-```
-
-If your terminal cannot find `candice`, run `pipx ensurepath` and reopen the terminal. To switch an existing pipx installation from GitHub to PyPI, run `pipx uninstall candice-verify` and then `pipx install candice-verify`. Project tickets and history stay in the checkout.
+**Which version am I running?** `candice --version` reports the Python CLI version. The GitHub installer and `python -IB scripts/setup.py --version` report the skill version. A Python-only release can update the CLI and keep the bundled skill unchanged.
 
 ### Install the CLI from GitHub
 
@@ -175,7 +209,6 @@ From the target project, register a **new** ticket once. Skip `init` if you alre
 candice init APP-42
 candice doctor APP-42
 candice verify APP-42 --host codex --save
-candice read APP-42
 candice resume APP-42 --host claude-code --save
 ```
 
@@ -185,24 +218,6 @@ candice resume APP-42 --host claude-code --save
 - **Existing projects.** All installation methods share the same profiles, checker, adapters and handoff history. After `npx skills add`, use `candice install` for an existing checkout or `candice init ID` for a new ticket. An older shell function named `candice` can shadow the executable. Use `candice-verify` or open a fresh terminal.
 - **Automation.** Use `candice verify APP-42 --revision 1 --json` for compact JSON or `candice read APP-42 --json` for inspection without running tests. A successful read normally exits with `3` because the current state is unmeasured. See [exit codes](#run-the-checker-directly).
 - **Removal.** `pipx uninstall candice-verify` removes the CLI from pipx. It leaves project-local tickets, adapters and saved evidence intact.
-
-## Replay a real regression
-
-An older version of Click shortened “Weigh apples vs. pears.” to “Weigh apples vs.” See what happens when a previously passing ticket encounters that old implementation again.
-
-From the Candice **source checkout**, run the following command with pytest installed. The demo fetches a pinned Click revision from GitHub, runs two upstream tests in a temporary checkout, and removes the checkout on exit.
-
-```sh
-python -I -B examples/click_handoff.py
-```
-
-| Step | Session | Short help | Filename formatting | Saved result |
-|---|---|---|---|---|
-| Save the fixed baseline | Codex | Pass | Pass | Verified |
-| Bring back the old code | Claude Code | Fail | Pass | Failed |
-| Restore the fix | Codex | Pass | Pass | Verified |
-
-Add `--reverse` to start in Claude Code. This is a replay through the CLI with host labels. No model account is needed. For a hands-on walkthrough in your own sessions, see `examples/README.md` in the source checkout.
 
 ## How it works
 
@@ -227,9 +242,13 @@ Already registered a ticket using `init`? [Open a new session](#3-open-a-new-ses
 
 ### 2. Install and register a ticket
 
-Use the source repository or download `candice-verify-v0.1.0.zip` from [Releases](https://github.com/NaufalRizqullah/Candice/releases/tag/v0.1.0). Extract the package outside your project and open the `candice-verify` folder. For a source checkout, open its root. The commands below run from the folder containing `scripts/setup.py`. You can also use the standalone installer above in place of `scripts/setup.py` for `init`, `revise`, `doctor`, and `install`.
+Use the source repository or download the skill ZIP and its matching `.zip.sha256` file from [GitHub Releases](https://github.com/NaufalRizqullah/Candice/releases/latest). For a ZIP download, replace `X.Y.Z` below with the **skill release** number. Compare the digest before extracting.
 
-To check a download, compare its SHA-256 digest with the adjacent `.zip.sha256` file before extracting. Use `Get-FileHash .\candice-verify-v0.1.0.zip -Algorithm SHA256` in PowerShell, `shasum -a 256 candice-verify-v0.1.0.zip` on macOS, or `sha256sum -c candice-verify-v0.1.0.zip.sha256` on Linux. Check the extracted version with `python -I -B scripts/setup.py --version`.
+- Windows PowerShell — `Get-FileHash .\candice-verify-vX.Y.Z.zip -Algorithm SHA256`
+- macOS — `shasum -a 256 -c candice-verify-vX.Y.Z.zip.sha256`
+- Linux — `sha256sum -c candice-verify-vX.Y.Z.zip.sha256`
+
+Extract the package outside your project and open the `candice-verify` folder. For a source checkout, open its root. Check the skill version with `python -I -B scripts/setup.py --version`. Use `python3` on macOS or Linux if needed.
 
 Replace the example path with the root of **your project**. Choose one command for your platform.
 
@@ -439,7 +458,7 @@ Install pytest in the development interpreter to run the pytest integration test
 
 Until the published ZIP includes Skills CLI support, changes to `scripts/setup.py` or `SKILL.md` require updating `SKILLS_SHA256` in `install.py`. Hash the two files in that order with a single zero byte between them. The installer tests verify this pin.
 
-The build reads `VERSION` and writes a versioned ZIP and its SHA-256 file to `.candice/releases/v0.1.0/`. The package includes this guide, [SKILL.md](SKILL.md), Codex metadata, artwork, four Python scripts, the version, and the [MIT license](LICENSE). Local profiles, saved runs, development tests, and archives stay out of the package. Move an older ZIP and its checksum aside before rebuilding if their contents differ.
+The skill build reads `VERSION` and writes a ZIP and its SHA-256 file to `.candice/releases/v<skill-version>/`. The package includes this guide, [SKILL.md](SKILL.md), Codex metadata, artwork, four Python scripts, the version, and the [MIT license](LICENSE). Local profiles, saved runs, development tests, and archives stay out of the package. Move an older ZIP and its checksum aside before rebuilding if their contents differ.
 
 ### Build the Python package
 
@@ -452,11 +471,11 @@ python -m twine check --strict "dist/*"
 python -IB tests/check_distribution.py
 ```
 
-The check prepares pipx in a temporary directory, then directs both tools to a local package index containing only the new wheel and source archive. It checks `uvx candice-verify`, `pipx install candice-verify` and both installed commands. Tool setup may require internet access.
+The check validates the PyPI description, prepares pipx in a temporary directory, then directs both tools to a local package index containing only the new wheel and source archive. It checks `uvx candice-verify`, `pipx install candice-verify` and both installed commands. Tool setup may require internet access.
 
-The package reads its version from `VERSION`. It ships the same setup, checker, test runners, skill template and host assets used by the other installers. The Python CLI has no third-party runtime dependencies. The source distribution and wheel in `dist/` are separate from the GitHub skill ZIP.
+The Python package reads its version from `candice_verify/CLI_VERSION`. Each build takes the introduction and install commands from the top of this README for the next PyPI release. It ships the same setup, checker, test runners, skill template and host assets used by the other installers. The Python CLI has no third-party runtime dependencies. The source distribution and wheel in `dist/` are separate from the GitHub skill ZIP.
 
-Maintainers can follow the [PyPI release guide](.github/PYPI.md) to verify Trusted Publishing settings, preview the packages and authorize a release. Pushes, tags and GitHub releases never trigger a PyPI upload.
+Maintainers can follow the [PyPI release guide](https://github.com/NaufalRizqullah/Candice/blob/main/.github/PYPI.md) to verify Trusted Publishing settings, preview the packages and authorize a release. Pushes, tags and GitHub releases never trigger a PyPI upload.
 
 ## License
 

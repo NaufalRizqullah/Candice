@@ -1,15 +1,39 @@
 """Install the release by name from a temporary Python package index."""
 import hashlib
 import os
+import re
+from email.parser import BytesParser
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = (ROOT / "candice_verify/CLI_VERSION").read_text(encoding="ascii").strip()
+
+
+def check_guide(wheel):
+    with zipfile.ZipFile(wheel) as archive:
+        metadata = archive.read(f"candice_verify-{VERSION}.dist-info/METADATA")
+    description = BytesParser().parsebytes(metadata).get_payload(decode=True).decode("utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    project = "https://pypi.org/project/candice-verify/"
+    for name, text in (("README", readme), ("PyPI", description)):
+        links = re.findall(r"\]\(([^)]+)\)", text)
+        if {url for url in links if url.startswith(project)} != {project}:
+            raise SystemExit(f"Link to the unversioned PyPI project in {name}.")
+        if name == "PyPI" and any(not url.startswith("https://") for url in links):
+            raise SystemExit("PyPI needs absolute HTTPS links, including images.")
+    for asset in ("banner.png", "click-regression.png"):
+        if f"/assets/{asset})" not in description:
+            raise SystemExit(f"Missing PyPI image: {asset}")
+    blocks = re.compile(r"```sh\n(.+?)\n```", re.DOTALL)
+    commands = blocks.findall(readme.partition("<!-- end-pypi -->")[0])
+    if not commands or commands != blocks.findall(description):
+        raise SystemExit("Keep the PyPI installation examples in README.md.")
 
 
 def prepare_index(root):
@@ -19,6 +43,7 @@ def prepare_index(root):
     if {p.name for p in dist.iterdir()} != expected:
         raise SystemExit(f"Expected only {sorted(expected)} in dist/. Use a clean build directory.")
 
+    check_guide(dist / f"{stem}-py3-none-any.whl")
     package = root / "simple/candice-verify"
     package.mkdir(parents=True)
     links = ["<!doctype html><html><body>"]

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "candice-verify"
-dynamic = ["version"]
+dynamic = ["version", "readme"]
 description = "Verify Python changes and hand off test results between Codex and Claude Code."
 requires-python = ">=3.11"
 license = "MIT"
@@ -20,54 +20,6 @@ classifiers = [
     "Topic :: Software Development :: Testing",
 ]
 
-[project.readme]
-content-type = "text/markdown"
-text = """
-![Candice Verify — Keep test history in Codex and Claude Code](https://raw.githubusercontent.com/NaufalRizqullah/Candice/c7b16cadba4489ed569bc2743b23e41fd77bbf2f/assets/banner.png)
-
-**Save a test run in Codex and recheck the fix in Claude Code.** Candice keeps the selected Python tests and their results with a ticket in your Git checkout. Either host can start or resume the ticket.
-
-## Try a handoff with uvx
-
-Start in a trusted Git project with at least one commit, Python 3.11+ and existing unittest or pytest tests. Keep test dependencies in the project's `.venv` or [select the interpreter](https://github.com/NaufalRizqullah/Candice#verify-a-ticket).
-
-In Codex, replace `APP-42` with a new ticket ID. The first command installs both project skills and registers tests. The second runs the tests and saves the result.
-
-```sh
-uvx candice-verify init APP-42
-uvx candice-verify verify APP-42 --host codex --save
-```
-
-In Claude Code, open the same checkout and rerun the selected tests against the current code.
-
-```sh
-uvx candice-verify resume APP-42 --host claude-code --save
-```
-
-You can try both steps in a terminal without a model account. The host labels simply record which session saved each run.
-
-## See a regression in Click
-
-An older version of Click shortened “Weigh apples vs. pears.” to “Weigh apples vs.” When the replay restores the old code, the short help test fails. The control test for filename formatting still passes.
-
-[![Click ticket CLI-17. Short help fails and filename formatting passes. Candice saves the failed result alongside the prior run ID.](https://raw.githubusercontent.com/NaufalRizqullah/Candice/main/assets/click-regression.png)](https://github.com/NaufalRizqullah/Candice#replay-a-real-regression)
-
-Restoring the fix makes both tests pass again. [Replay all three runs locally](https://github.com/NaufalRizqullah/Candice#replay-a-real-regression).
-
-## Install once with pipx
-
-```sh
-pipx install candice-verify
-candice --version
-```
-
-Use `candice` in place of `uvx candice-verify`. To inspect saved results without running tests, use `candice read APP-42`. A read normally exits with code 3 because the current state is unmeasured.
-
-Only selected tests count toward a result. For a focused change or more than 32 test selectors, [choose the tests explicitly](https://github.com/NaufalRizqullah/Candice#example-ticket).
-
-[CLI guide](https://github.com/NaufalRizqullah/Candice#native-python-cli) · [Session handoff](https://github.com/NaufalRizqullah/Candice#session-handoff) · [MIT license](https://github.com/NaufalRizqullah/Candice/blob/main/LICENSE)
-"""
-
 [project.urls]
 Homepage = "https://github.com/NaufalRizqullah/Candice"
 Documentation = "https://github.com/NaufalRizqullah/Candice#native-python-cli"
@@ -76,6 +28,14 @@ Issues = "https://github.com/NaufalRizqullah/Candice/issues"
 [project.scripts]
 candice = "candice_verify.__main__:main"
 candice-verify = "candice_verify.__main__:main"
+
+[tool.hatch.metadata.hooks.custom]
+# Only the illustrated ending is specific to PyPI.
+footer = """
+[![Click ticket CLI-17. Short help fails and filename formatting passes.](assets/click-regression.png)](#replay-a-real-regression)
+
+[Replay all three runs locally](#replay-a-real-regression) · [Inspect a ticket](#verify-a-ticket) · [Session handoff](#session-handoff)
+"""
 
 [tool.hatch.version]
 path = "candice_verify/CLI_VERSION"
@@ -93,6 +53,7 @@ include = [
     "/LICENSE",
     "/VERSION",
     "/README.md",
+    "/hatch_build.py",
     "/pyproject.toml",
 ]
 
